@@ -80,12 +80,12 @@ INSERT INTO products (name, slug, description, price, stock, category_id, manufa
 ('Corsair Vengeance LPX 16GB DDR4', 'corsair-vengeance-lpx-16gb-ddr4', 'High-performance RAM for gaming and multitasking', 79.99, 30, 4, 6);
 
 INSERT INTO img_products (product_id, img_path, is_main) VALUES
-(1, 'images/dell-xps-13.jpg', 1),
-(2, 'images/hp-spectre-x360.jpg', 1),
-(3, 'images/asus-rog-strix.jpg', 1),
-(4, 'images/msi-optix-mag272cqr.jpg', 1),
-(5, 'images/gigabyte-geforce-rtx-3080.jpg', 1),
-(6, 'images/corsair-vengeance-lpx-16gb-ddr4.jpg', 1);
+(1, 'images/', 1),
+(2, 'images/', 1),
+(3, 'images/', 1),
+(4, 'images/', 1),
+(5, 'images/', 1),
+(6, 'images/', 1);
 
 INSERT INTO products_attributes (product_id, attribute_name, attribute_value) VALUES
 (1, 'Processor', 'Intel Core i7'),
