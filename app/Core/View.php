@@ -22,4 +22,10 @@ class View
 
         require __DIR__ . "/../Views/$layout.php";
     }
+
+        public static function redirect(string $path): void
+    {
+        header('Location: ' . $GLOBALS['config']['base_url'] . $path);
+        exit;
+    }
 }

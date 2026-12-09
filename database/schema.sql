@@ -31,6 +31,37 @@ CREATE TABLE products (
     FOREIGN KEY (manufacturer_id) REFERENCES manufacturers(id)
 );
 
+CREATE TABLE vidiocards (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT NOT NULL,
+    memory_size VARCHAR(50) NOT NULL,
+    core_clock VARCHAR(50) NOT NULL,
+    boost_clock VARCHAR(50) NOT NULL,
+    memory_type VARCHAR(50) NOT NULL,
+    memory_bus VARCHAR(50) NOT NULL,
+    tdp VARCHAR(50) NOT NULL,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+CREATE TABLE processors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT NOT NULL,
+    cores INT NOT NULL,
+    threads INT NOT NULL,
+    base_clock VARCHAR(50) NOT NULL,
+    boost_clock VARCHAR(50) NOT NULL,
+    tdp VARCHAR(50) NOT NULL,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+CREATE TABLE power_unit (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT NOT NULL,
+    wattage VARCHAR(50) NOT NULL,
+    efficiency VARCHAR(50) NOT NULL,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
 CREATE TABLE img_products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
@@ -55,6 +86,14 @@ CREATE TABLE users (
     role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    message TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 INSERT INTO categories (name, slug) VALUES
@@ -106,3 +145,8 @@ INSERT INTO products_attributes (product_id, attribute_name, attribute_value) VA
 
 INSERT INTO users (username, email, hash_password, role) VALUES
 ('admin', 'admin@example.com', '$2b$10$92IXUNpkjO0uSulB1NwJd.gTp1ZC7YUxvUqYf788345678901234567890', 'admin');
+
+INSERT INTO messages (name, email, message) VALUES
+('John Doe', 'john.doe@example.com', 'Hello, I would like to know more about your products.');
+('Jane Smith', 'jane.smith@example.com', 'I am interested in purchasing one of your laptops.');
+('Bob Johnson', 'bob.johnson@example.com', 'What is the warranty period for your products?');

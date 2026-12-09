@@ -1,0 +1,46 @@
+<?php
+
+class Auth
+{
+    private static ?array $user = null;
+
+    public static function login(int $userId): void
+    {
+        session_regenerate_id(true);       // новый идентификатор сессии: защита от фиксации сессии
+        $_SESSION['user_id'] = $userId;
+        self::$user = null;
+    }
+
+    public static function logout(): void
+    {
+        $_SESSION = [];
+
+        if (ini_get('session.use_cookies')) {
+            $p = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000,
+                $p['path'], $p['domain'], $p['secure'], $p['httponly']);
+        }
+
+        session_destroy();
+        self::$user = null;
+    }
+
+    public static function user(): ?array
+    {
+        if (self::$user === null && isset($_SESSION['user_id'])) {
+            self::$user = User::findById((int) $_SESSION['user_id']);
+        }
+
+        return self::$user;
+    }
+
+    public static function check(): bool
+    {
+        return self::user() !== null;
+    }
+
+    public static function isAdmin(): bool
+    {
+        // TODO (День 9): вернуть true, если пользователь есть и его role === 'admin'
+    }
+}

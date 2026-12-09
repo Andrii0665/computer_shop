@@ -1,12 +1,24 @@
-<h1>Welcome home</h1>
+<header>
+    <nav>
+        <ul>
+            <li><a href="<?= htmlspecialchars($base) ?>/">Home</a></li>
+            <li><a href="<?= htmlspecialchars($base) ?>/catalog">Catalog</a></li>
+            <li><a href="<?= htmlspecialchars($base) ?>/promotions">Promotions</a></li>
+            <li><a href="<?= htmlspecialchars($base) ?>/gallery">Gallery</a></li>
+            <li><a href="<?= htmlspecialchars($base) ?>/contact">Contact</a></li>
 
-<a href="/pages"></a>
-
-<nav>
-    <ul>
-        <li><a href="<?= htmlspecialchars($base) ?>/">Home</a></li>
-        <li><a href="<?= htmlspecialchars($base) ?>/gallery" class="nav-link">Gallery</a></li>
-        <li><a href="<?= htmlspecialchars($base) ?>/promotions" class="nav-link">Promocje</a></li>
-        <li><a href="<?= htmlspecialchars($base) ?>/catalog" class="nav-link">Katalog produktów</a></li>
-    </ul>
-</nav>
+            <?php if (Auth::check()): ?>
+                <li>Hello, <?= htmlspecialchars(Auth::user()['username']) ?></li>
+                <li>
+                    <form method="post" action="<?= htmlspecialchars($base) ?>/logout">
+                        <?= Csrf::field() ?>
+                        <button type="submit">Logout</button>
+                    </form>
+                </li>
+            <?php else: ?>
+                <li><a href="<?= htmlspecialchars($base) ?>/login">Login</a></li>
+                <li><a href="<?= htmlspecialchars($base) ?>/register">Register</a></li>
+            <?php endif; ?>
+        </ul>
+    </nav>
+</header>
