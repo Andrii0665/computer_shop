@@ -41,6 +41,8 @@ class Auth
 
     public static function isAdmin(): bool
     {
-        // TODO (День 9): вернуть true, если пользователь есть и его role === 'admin'
+        $user = self::user();
+    
+        return $user !== null && $user['role'] === 'admin';
     }
 }

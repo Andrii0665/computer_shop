@@ -17,40 +17,40 @@ class Router
     }
 
 
-    public function dispatch(
-        string $method,
-        string $uri,
-        string $base
-    ): void {
+public function dispatch(
+    string $method,
+    string $uri,
+    string $base
+): void {
 
-        $path = parse_url($uri, PHP_URL_PATH);
+    $path = parse_url($uri, PHP_URL_PATH);
+    $path = substr($path, strlen(rtrim($base, '/')));
+    $path = '/' . trim($path, '/');
 
-        $path = substr($path, strlen(rtrim($base, '/')));
+    if ($path === '/admin' || str_starts_with($path, '/admin/')) {
 
-        $path = '/' . trim($path, '/');
-
-        $handler = $this->routes[$method][$path] ?? null;
-
-
-        if ($handler === null) {
-
-            http_response_code(404);
-
-            View::render(
-                'pages/404',
-                ['title' => '404'],
-                'layout_plain'
-            );
-
-            return;
+        if (!Auth::check()) {
+            View::redirect('/login');
         }
 
+        if (!Auth::isAdmin()) {
+            http_response_code(403);
+            View::render('pages/403', ['title' => '403']);
+            return;
+        }
+    }
 
-        [$class, $action] = $handler;
+    $handler = $this->routes[$method][$path] ?? null;
 
+    if ($handler === null) {
+        http_response_code(404);
+        View::render('pages/404', ['title' => '404'], 'layout_plain');
+        return;
+    }
 
-        $controller = new $class();
+    [$class, $action] = $handler;
 
-        $controller->$action();
+    $controller = new $class();
+    $controller->$action();
     }
 }

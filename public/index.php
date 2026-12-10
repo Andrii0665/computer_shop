@@ -51,6 +51,8 @@ $router->get('/login',     [AuthController::class, 'showLogin']);
 $router->post('/login',    [AuthController::class, 'login']);
 $router->post('/logout',   [AuthController::class, 'logout']);
 
+$router->get('/admin', [AdminController::class, 'index']);
+
 $router->dispatch(
     $_SERVER['REQUEST_METHOD'],
     $_SERVER['REQUEST_URI'],
