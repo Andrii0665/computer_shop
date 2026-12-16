@@ -23,4 +23,12 @@ class Csrf
             && is_string($token)
             && hash_equals($_SESSION['csrf_token'], $token);
     }
+
+    public static function check(string $redirectTo): void
+    {
+        if (!self::verify(Request::post('csrf_token'))) {
+            Flash::set('error', 'Invalid or expired form token. Please try again.');
+            View::redirect($redirectTo);
+        }
+    }
 }

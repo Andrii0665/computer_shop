@@ -4,17 +4,14 @@ class ContactController
 {
     public function show(): void
     {
-        $flash = $_SESSION['flash'] ?? null;
-        unset($_SESSION['flash']);
-
-        $this->renderForm([], [], $flash);
+        $this->showForm();
     }
 
     public function submit(): void
     {
         if (!Csrf::verify(Request::post('csrf_token'))) {
             http_response_code(403);
-            $this->renderForm(['csrf' => 'Invalid or expired form token. Please try again.']);
+            $this->showForm(['csrf' => 'Invalid or expired form token. Please try again.']);
             return;
         }
 
@@ -30,24 +27,18 @@ class ContactController
             'message' => ['required', 'min:10', 'max:1000'],
         ]);
 
-        if (!empty($errors)) {
-            $this->renderForm($errors, $data);
+        if ($errors) {
+            $this->showForm($errors, $data);
             return;
         }
 
         Message::create($data);
 
-        $_SESSION['flash'] = 'Thank you! Your message has been sent.';
-        View::redirect('/contact');
+        Flash::redirect('/contact', 'success', 'Thank you! Your message has been sent.');
     }
 
-    private function renderForm(array $errors = [], array $old = [], ?string $flash = null): void
+    private function showForm(array $errors = [], array $old = []): void
     {
-        View::render('pages/contact', [
-            'title'  => 'Contact',
-            'errors' => $errors,
-            'old'    => $old,
-            'flash'  => $flash,
-        ]);
+        View::render('pages/contact', ['title' => 'Contact', 'errors' => $errors, 'old' => $old]);
     }
 }

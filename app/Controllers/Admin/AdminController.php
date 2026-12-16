@@ -7,6 +7,6 @@ class AdminController
         View::render('admin/dashboard', [
             'title' => 'Admin panel',
             'user'  => Auth::user(),
-        ]);
+        ], 'layout_admin');
     }
 }

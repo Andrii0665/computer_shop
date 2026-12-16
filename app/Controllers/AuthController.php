@@ -71,6 +71,11 @@ class AuthController
             return;
         }
 
+        if ((int) $user['is_blocked'] === 1) {
+            $this->renderLogin(['credentials' => 'This account is blocked.'], ['email' => $email]);
+            return;
+        }
+
         Auth::login((int) $user['id']);
         View::redirect('/');
     }

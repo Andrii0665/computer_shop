@@ -1,7 +1,3 @@
-<?php if (!empty($flash)): ?>
-    <p><?= htmlspecialchars($flash) ?></p>
-<?php endif; ?>
-
 <?php if (isset($errors['csrf'])): ?>
     <p class="error"><?= htmlspecialchars($errors['csrf']) ?></p>
 <?php endif; ?>

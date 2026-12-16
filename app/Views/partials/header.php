@@ -19,10 +19,7 @@
                 <li><a href="<?= htmlspecialchars($base) ?>/login">Login</a></li>
                 <li><a href="<?= htmlspecialchars($base) ?>/register">Register</a></li>
             <?php endif; ?>
-
-            <?php if (Auth::isAdmin()): ?>
-                <li><a href="<?= htmlspecialchars($base) ?>/admin">Admin</a></li>
-            <?php endif; ?>
+            <li><a href="<?= htmlspecialchars($base) ?>/admin/login">Admin</a></li>
         </ul>
     </nav>
 </header>

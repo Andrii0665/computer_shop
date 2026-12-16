@@ -1,6 +1,6 @@
 <section>
-    <h1>403 - Access Denied</h1>
-    <p>You do not have permission to view this page.</p>
+    <h1>404 - Page not found</h1>
+    <p>Sorry, this page does not exist.</p>
 
     <a href="<?= htmlspecialchars($base) ?>/">Return Home</a>
 </section>

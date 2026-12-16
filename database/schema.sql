@@ -80,12 +80,25 @@ CREATE TABLE products_attributes (
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
+    username VARCHAR(50) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     hash_password VARCHAR(255) NOT NULL,
     role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
+    is_blocked TINYINT(1) NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS admin_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    admin_id INT NULL,
+    action VARCHAR(50) NOT NULL,
+    entity VARCHAR(50) NOT NULL,
+    entity_id INT NULL,
+    details VARCHAR(255) NULL,
+    ip VARCHAR(45) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_admin_log_created (created_at)
 );
 
 CREATE TABLE messages (
@@ -147,6 +160,6 @@ INSERT INTO users (username, email, hash_password, role) VALUES
 ('admin', 'admin@example.com', '$2b$10$92IXUNpkjO0uSulB1NwJd.gTp1ZC7YUxvUqYf788345678901234567890', 'admin');
 
 INSERT INTO messages (name, email, message) VALUES
-('John Doe', 'john.doe@example.com', 'Hello, I would like to know more about your products.');
-('Jane Smith', 'jane.smith@example.com', 'I am interested in purchasing one of your laptops.');
+('John Doe', 'john.doe@example.com', 'Hello, I would like to know more about your products.'),
+('Jane Smith', 'jane.smith@example.com', 'I am interested in purchasing one of your laptops.'),
 ('Bob Johnson', 'bob.johnson@example.com', 'What is the warranty period for your products?');

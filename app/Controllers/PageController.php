@@ -19,34 +19,24 @@ class PageController
 
     public function catalog(): void
     {
-        $categoryId     = (int) ($_GET['category'] ?? 0);
-        $manufacturerId = (int) ($_GET['manufacturer'] ?? 0);
-
-        if ($categoryId > 0) {
-            $products = Product::byCategory($categoryId);
-        } elseif ($manufacturerId > 0) {
-            $products = Product::byManufacturer($manufacturerId);
-        } else {
-            $products = Product::all();
-        }
+        $products = Product::search([
+            'category'     => (int) Request::get('category'),
+            'manufacturer' => (int) Request::get('manufacturer'),
+        ]);
 
         View::render('pages/catalog', ['title' => 'Catalog', 'products' => $products]);
     }
 
     public function product(): void
     {
-        $id      = (int) ($_GET['id'] ?? 0);
-        $product = Product::find($id);
+        $id      = Request::getId();
+        $product = $id ? Product::find($id) : null;
 
         if ($product === null) {
-            http_response_code(404);
-            View::render('pages/404', ['title' => '404']);
+            View::notFound();
             return;
         }
 
-        View::render('pages/product', [
-            'title'   => $product['name'],
-            'product' => $product,
-        ]);
+        View::render('pages/product', ['title' => $product['name'], 'product' => $product]);
     }
 }

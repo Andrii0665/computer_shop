@@ -1,11 +1,9 @@
 <h1><?= htmlspecialchars($product['name']) ?></h1>
 
-<div class="product-details">
-    <p>Description: <?= htmlspecialchars($product['description']) ?></p>
-    <p>Price: <?= number_format((float) $product['price'], 2) ?> zł</p>
-    <p>Stock: <?= (int) $product['stock'] ?></p>
-    <p>Category: <?= htmlspecialchars($product['category']) ?></p>
-    <p>Manufacturer: <?= htmlspecialchars($product['manufacturer']) ?></p>
-</div>
+<p>Category: <?= htmlspecialchars($product['category']) ?></p>
+<p>Manufacturer: <?= htmlspecialchars($product['manufacturer']) ?></p>
+<p>Price: <?= number_format((float) $product['price'], 2) ?> zł</p>
+<p>In stock: <?= (int) $product['stock'] ?></p>
+<p><?= htmlspecialchars((string) $product['description']) ?></p>
 
 <a href="<?= htmlspecialchars($base) ?>/catalog">Back to catalog</a>
