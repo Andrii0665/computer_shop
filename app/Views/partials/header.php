@@ -6,6 +6,9 @@
             <li><a href="<?= htmlspecialchars($base) ?>/promotions">Promotions</a></li>
             <li><a href="<?= htmlspecialchars($base) ?>/gallery">Gallery</a></li>
             <li><a href="<?= htmlspecialchars($base) ?>/contact">Contact</a></li>
+            
+            <input type="text" id="search" name="search" placeholder="Search...">
+            <label for="search">(*)</label>
 
             <?php if (Auth::check()): ?>
                 <li>Hello, <?= htmlspecialchars(Auth::user()['username']) ?></li>

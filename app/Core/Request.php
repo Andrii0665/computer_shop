@@ -33,4 +33,20 @@ class Request
 
         return ($id !== false && $id > 0) ? $id : null;
     }
+
+    public static function getNumber(string $key): ?float
+    {
+        $value = self::get($key);
+    
+        if (!is_numeric($value) || !is_finite((float) $value) || (float) $value < 0) {
+            return null;
+        }
+    
+        return (float) $value;
+    }
+
+    public static function page(): int
+    {
+        return max(1, (int) self::get('page'));
+    }
 }

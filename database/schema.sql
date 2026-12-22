@@ -27,8 +27,8 @@ CREATE TABLE products (
     manufacturer_id INT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (category_id) REFERENCES categories(id),
-    FOREIGN KEY (manufacturer_id) REFERENCES manufacturers(id)
+    INDEX idx_products_price (price),
+    INDEX idx_products_name (name),
 );
 
 CREATE TABLE vidiocards (

@@ -7,6 +7,13 @@ class Product
                             JOIN categories c    ON c.id = p.category_id
                             JOIN manufacturers m ON m.id = p.manufacturer_id';
 
+    private const SORTS = [
+        'name'       => 'p.name ASC',
+        'price_asc'  => 'p.price ASC',
+        'price_desc' => 'p.price DESC',
+        'new'        => 'p.id DESC',
+    ];
+
     public static function find(int $id): ?array
     {
         return Database::one(
@@ -28,7 +35,28 @@ class Product
         );
     }
 
-    public static function search(array $filters = [], bool $onlyActive = true): array
+    public static function search(array $filters = [], bool $onlyActive = true, int $limit = 0, int $offset = 0): array
+    {
+        [$where, $params] = self::conditions($filters, $onlyActive);
+
+        $sql = self::SELECT . $where
+             . ' ORDER BY ' . (self::SORTS[$filters['sort'] ?? ''] ?? self::SORTS['name']);
+
+        if ($limit > 0) {
+            $sql .= ' LIMIT ' . $limit . ' OFFSET ' . $offset;
+        }
+
+        return Database::all($sql, $params);
+    }
+
+    public static function count(array $filters = [], bool $onlyActive = true): int
+    {
+        [$where, $params] = self::conditions($filters, $onlyActive);
+
+        return (int) Database::value('SELECT COUNT(*) FROM products p' . $where, $params);
+    }
+
+    private static function conditions(array $filters, bool $onlyActive): array
     {
         $where  = $onlyActive ? ['p.is_active = 1'] : [];
         $params = [];
@@ -48,12 +76,16 @@ class Product
             $params['manufacturer'] = (int) $filters['manufacturer'];
         }
 
-        $sql = self::SELECT;
-
-        if ($where) {
-            $sql .= ' WHERE ' . implode(' AND ', $where);
+        if (($filters['price_min'] ?? null) !== null) {
+            $where[]             = 'p.price >= :price_min';
+            $params['price_min'] = (float) $filters['price_min'];
         }
 
-        return Database::all($sql . ' ORDER BY p.name', $params);
+        if (($filters['price_max'] ?? null) !== null) {
+            $where[]             = 'p.price <= :price_max';
+            $params['price_max'] = (float) $filters['price_max'];
+        }
+
+        return [$where ? ' WHERE ' . implode(' AND ', $where) : '', $params];
     }
 }

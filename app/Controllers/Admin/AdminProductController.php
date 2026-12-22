@@ -2,11 +2,28 @@
 
 class AdminProductController
 {
+    private const PER_PAGE = 20;
+
     public function index(): void
     {
+        $filters = [
+            'name'         => mb_substr(Request::get('name'), 0, 100),
+            'category'     => (int) Request::get('category'),
+            'manufacturer' => (int) Request::get('manufacturer'),
+        ];
+    
+        $total = Product::count($filters, false);
+        [$page, $pages, $offset] = Paginator::calc($total, Request::page(), self::PER_PAGE);
+    
         View::render('admin/products/product', [
-            'title'    => 'Products',
-            'products' => Product::search([], false),
+            'title'         => 'Products',
+            'products'      => Product::search($filters, false, self::PER_PAGE, $offset),
+            'categories'    => Category::all(),
+            'manufacturers' => Manufacturer::all(),
+            'filters'       => $filters,
+            'total'         => $total,
+            'page'          => $page,
+            'pages'         => $pages,
         ], 'layout_admin');
     }
 

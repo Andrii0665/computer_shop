@@ -1,17 +1,32 @@
 <h1>Products</h1>
 
+<form method="get" action="<?= htmlspecialchars($base) ?>/admin/products">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="<?= htmlspecialchars($filters['name']) ?>">
+
+    <label for="category">Category</label>
+    <select id="category" name="category">
+        <?= Html::options($categories, $filters['category'], 'All categories') ?>
+    </select>
+
+    <label for="manufacturer">Manufacturer</label>
+    <select id="manufacturer" name="manufacturer">
+        <?= Html::options($manufacturers, $filters['manufacturer'], 'All manufacturers') ?>
+    </select>
+
+    <button type="submit">Filter</button>
+    <a href="<?= htmlspecialchars($base) ?>/admin/products">Reset</a>
+</form>
+
+<p><?= (int) $total ?> products found.</p>
+
 <?php if (empty($products)): ?>
     <p>No products found.</p>
 <?php else: ?>
     <table>
         <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Manufacturer</th>
-            <th>Price</th>
-            <th>Active</th>
-            <th>Actions</th>
+            <th>ID</th><th>Name</th><th>Category</th><th>Manufacturer</th>
+            <th>Price</th><th>Active</th><th>Actions</th>
         </tr>
 
         <?php foreach ($products as $p): ?>
@@ -33,4 +48,6 @@
             </tr>
         <?php endforeach; ?>
     </table>
+
+    <?php require __DIR__ . '/../../partials/pagination.php'; ?>
 <?php endif; ?>

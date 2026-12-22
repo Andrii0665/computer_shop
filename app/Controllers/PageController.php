@@ -2,6 +2,8 @@
 
 class PageController
 {
+    private const PER_PAGE = 9;
+
     public function home(): void
     {
         View::render('pages/home', ['title' => 'Home']);
@@ -19,18 +21,33 @@ class PageController
 
     public function catalog(): void
     {
-        $products = Product::search([
+        $filters = [
+            'name'         => mb_substr(Request::get('name'), 0, 100),
             'category'     => (int) Request::get('category'),
             'manufacturer' => (int) Request::get('manufacturer'),
-        ]);
+            'price_min'    => Request::getNumber('price_min'),
+            'price_max'    => Request::getNumber('price_max'),
+            'sort'         => Request::get('sort'),
+        ];
 
-        View::render('pages/catalog', ['title' => 'Catalog', 'products' => $products]);
+        $total = Product::count($filters);
+        [$page, $pages, $offset] = Paginator::calc($total, Request::page(), self::PER_PAGE);
+
+        View::render('pages/catalog', [
+            'title'         => 'Catalog',
+            'products'      => Product::search($filters, true, self::PER_PAGE, $offset),
+            'categories'    => Category::all(),
+            'manufacturers' => Manufacturer::all(),
+            'filters'       => $filters,
+            'total'         => $total,
+            'page'          => $page,
+            'pages'         => $pages,
+        ]);
     }
 
     public function product(): void
     {
-        $id      = Request::getId();
-        $product = $id ? Product::find($id) : null;
+        $product = $this->findProduct();
 
         if ($product === null) {
             View::notFound();
@@ -38,5 +55,45 @@ class PageController
         }
 
         View::render('pages/product', ['title' => $product['name'], 'product' => $product]);
+    }
+
+    public function productFragment(): void
+    {
+        $product = $this->findProduct();
+
+        if ($product === null) {
+            http_response_code(404);
+            echo '<p>Product not found.</p>';
+            return;
+        }
+
+        View::fragment('pages/product_fragment', ['product' => $product]);
+    }
+
+    public function productJson(): void
+    {
+        $product = $this->findProduct();
+
+        if ($product === null) {
+            View::json(['error' => 'Product not found'], 404);
+            return;
+        }
+
+        View::json([
+            'id'           => (int) $product['id'],
+            'name'         => $product['name'],
+            'category'     => $product['category'],
+            'manufacturer' => $product['manufacturer'],
+            'price'        => (float) $product['price'],
+            'stock'        => (int) $product['stock'],
+            'description'  => (string) $product['description'],
+        ]);
+    }
+
+    private function findProduct(): ?array
+    {
+        $id = Request::getId();
+
+        return $id ? Product::find($id) : null;
     }
 }

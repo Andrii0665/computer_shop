@@ -78,6 +78,9 @@ $router->post('/admin/users/role',   [AdminUsersController::class, 'changeRole']
 $router->post('/admin/users/block',  [AdminUsersController::class, 'block']);
 $router->post('/admin/users/delete', [AdminUsersController::class, 'delete']);
 
+$router->get('/product/fragment', [PageController::class, 'productFragment']);
+$router->get('/product/json',     [PageController::class, 'productJson']);
+
 $router->dispatch(
     $_SERVER['REQUEST_METHOD'],
     $_SERVER['REQUEST_URI'],
