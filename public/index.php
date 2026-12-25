@@ -12,17 +12,19 @@ $path        = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $relative    = '/' . trim(substr($path, strlen($base)), '/');
 $isAdminArea = $relative === '/admin' || str_starts_with($relative, '/admin/');
 
+ini_set('session.use_strict_mode', '1');
+
 session_name($isAdminArea ? 'ADMINSESSID' : 'SITESESSID');
 
 session_set_cookie_params([
     'lifetime' => 0,
     'path'     => $isAdminArea ? $base . '/admin' : '/',
     'httponly' => true,
+    'secure'   => !empty($_SERVER['HTTPS']),
     'samesite' => $isAdminArea ? 'Strict' : 'Lax',
 ]);
 
 session_start();
-
 spl_autoload_register(function (string $class): void {
     $directories = ['Core', 'Controllers', 'Controllers/Admin', 'Models'];
 
@@ -62,6 +64,7 @@ $router->post('/admin/logout', [AdminAuthController::class, 'logout']);
 
 $router->get('/admin/products',         [AdminProductController::class, 'index']);
 $router->post('/admin/products/toggle', [AdminProductController::class, 'toggle']);
+$router->post('/admin/products/discount',[AdminProductController::class, 'discount']);
 
 $router->get('/admin/categories',         [AdminCategoryController::class, 'index']);
 $router->get('/admin/categories/form',    [AdminCategoryController::class, 'form']);
@@ -80,6 +83,8 @@ $router->post('/admin/users/delete', [AdminUsersController::class, 'delete']);
 
 $router->get('/product/fragment', [PageController::class, 'productFragment']);
 $router->get('/product/json',     [PageController::class, 'productJson']);
+
+$router->post('/product', [PageController::class, 'addToGallery']);
 
 $router->dispatch(
     $_SERVER['REQUEST_METHOD'],

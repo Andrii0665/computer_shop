@@ -109,6 +109,12 @@ CREATE TABLE messages (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE migrations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    migration VARCHAR(255) NOT NULL UNIQUE,
+    executed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 INSERT INTO categories (name, slug) VALUES
 ('Laptopy', 'laptopy'),
 ('Monitory', 'monitory'),
@@ -155,9 +161,6 @@ INSERT INTO products_attributes (product_id, attribute_name, attribute_value) VA
 (5, 'CUDA Cores', '8704'),
 (6, 'Speed', '3200MHz'),
 (6, 'Type', 'DDR4');
-
-INSERT INTO users (username, email, hash_password, role) VALUES
-('admin', 'admin@example.com', '$2b$10$92IXUNpkjO0uSulB1NwJd.gTp1ZC7YUxvUqYf788345678901234567890', 'admin');
 
 INSERT INTO messages (name, email, message) VALUES
 ('John Doe', 'john.doe@example.com', 'Hello, I would like to know more about your products.'),

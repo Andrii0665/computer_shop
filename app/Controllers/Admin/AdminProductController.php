@@ -1,41 +1,33 @@
+
 <?php
 
 class AdminProductController
 {
-    private const PER_PAGE = 20;
-
     public function index(): void
     {
-        $filters = [
-            'name'         => mb_substr(Request::get('name'), 0, 100),
-            'category'     => (int) Request::get('category'),
-            'manufacturer' => (int) Request::get('manufacturer'),
-        ];
-    
-        $total = Product::count($filters, false);
-        [$page, $pages, $offset] = Paginator::calc($total, Request::page(), self::PER_PAGE);
-    
         View::render('admin/products/product', [
-            'title'         => 'Products',
-            'products'      => Product::search($filters, false, self::PER_PAGE, $offset),
-            'categories'    => Category::all(),
-            'manufacturers' => Manufacturer::all(),
-            'filters'       => $filters,
-            'total'         => $total,
-            'page'          => $page,
-            'pages'         => $pages,
+            'title' => 'Products',
+            'products' => Product::search([], false)
         ], 'layout_admin');
     }
 
+    // Скрытие / отображение товара
     public function toggle(): void
     {
         Csrf::check('/admin/products');
 
-        $id     = Request::postId();
+        $id = Request::postId();
         $active = Request::post('active');
 
-        if ($id === null || !in_array($active, ['0', '1'], true)) {
-            Flash::redirect('/admin/products', 'error', 'Invalid request.');
+        if (
+            $id === null ||
+            !in_array($active, ['0', '1'], true)
+        ) {
+            Flash::redirect(
+                '/admin/products',
+                'error',
+                'Invalid request.'
+            );
         }
 
         $product = Product::findAny($id);
@@ -47,7 +39,71 @@ class AdminProductController
 
         Product::setActive($id, $active === '1');
 
-        AdminLog::write($active === '1' ? 'show' : 'hide', 'product', $id, $product['name']);
-        Flash::redirect('/admin/products', 'success', 'Product "' . $product['name'] . '" updated.');
+        AdminLog::write(
+            $active === '1' ? 'show' : 'hide',
+            'product',
+            $id,
+            $product['name']
+        );
+
+        Flash::redirect(
+            '/admin/products',
+            'success',
+            'Product updated.'
+        );
+    }
+
+    // Изменение процентной скидки
+    public function discount(): void
+    {
+        Csrf::check('/admin/products');
+
+        $id = Request::postId();
+
+        $rawDiscount = Request::post('discount_percent');
+
+        if (
+            $id === null ||
+            $rawDiscount === '' ||
+            !ctype_digit($rawDiscount)
+        ) {
+            Flash::redirect(
+                '/admin/products',
+                'error',
+                'Enter a discount from 0 to 99.'
+            );
+        }
+
+        $discount = (int) $rawDiscount;
+
+        if ($discount > 99) {
+            Flash::redirect(
+                '/admin/products',
+                'error',
+                'Discount must be between 0 and 99.'
+            );
+        }
+
+        $product = Product::findAny($id);
+
+        if ($product === null) {
+            View::notFound();
+            return;
+        }
+
+        Product::setDiscount($id, $discount);
+
+        AdminLog::write(
+            'discount',
+            'product',
+            $id,
+            $product['name'] . ': ' . $discount . '%'
+        );
+
+        Flash::redirect(
+            '/admin/products',
+            'success',
+            'Discount saved.'
+        );
     }
 }

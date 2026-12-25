@@ -18,11 +18,18 @@
                         <button type="submit">Logout</button>
                     </form>
                 </li>
+                <li>
+                    <a href="<?= htmlspecialchars($base) ?>/products/create">
+                        Add product
+                    </a>
+                </li>
             <?php else: ?>
                 <li><a href="<?= htmlspecialchars($base) ?>/login">Login</a></li>
                 <li><a href="<?= htmlspecialchars($base) ?>/register">Register</a></li>
             <?php endif; ?>
-            <li><a href="<?= htmlspecialchars($base) ?>/admin/login">Admin</a></li>
+            <?php if (Auth::isAdmin()): ?>
+                <li><a href="<?= htmlspecialchars($base) ?>/admin/login">Admin</a></li>
+            <?php endif; ?>
         </ul>
     </nav>
 </header>
