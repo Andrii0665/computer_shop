@@ -1,5 +1,5 @@
-<header>
-    <nav>
+<header class="admin-header">
+    <nav aria-label="Admin">
         <ul>
             <li><a href="<?= htmlspecialchars($base) ?>/admin">Dashboard</a></li>
             <li><a href="<?= htmlspecialchars($base) ?>/admin/products">Products</a></li>

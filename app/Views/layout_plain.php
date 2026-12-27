@@ -1,15 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($title ?? 'Computer Shop') ?></title>
+    <?php require __DIR__ . '/partials/head.php'; ?>
 </head>
-<body>
-
-    <main>
+<body class="plain">
+    <main class="panel panel--narrow" id="main">
         <?= $content ?>
     </main>
-
 </body>
 </html>

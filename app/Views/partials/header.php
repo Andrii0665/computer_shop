@@ -1,35 +1,56 @@
-<header>
-    <nav>
-        <ul>
-            <li><a href="<?= htmlspecialchars($base) ?>/">Home</a></li>
-            <li><a href="<?= htmlspecialchars($base) ?>/catalog">Catalog</a></li>
-            <li><a href="<?= htmlspecialchars($base) ?>/promotions">Promotions</a></li>
-            <li><a href="<?= htmlspecialchars($base) ?>/gallery">Gallery</a></li>
-            <li><a href="<?= htmlspecialchars($base) ?>/contact">Contact</a></li>
-            
-            <input type="text" id="search" name="search" placeholder="Search...">
-            <label for="search">(*)</label>
+<?php
+$current = '/' . trim(substr(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), strlen($base)), '/');
 
-            <?php if (Auth::check()): ?>
-                <li>Hello, <?= htmlspecialchars(Auth::user()['username']) ?></li>
-                <li>
-                    <form method="post" action="<?= htmlspecialchars($base) ?>/logout">
-                        <?= Csrf::field() ?>
-                        <button type="submit">Logout</button>
-                    </form>
-                </li>
-                <li>
-                    <a href="<?= htmlspecialchars($base) ?>/products/create">
-                        Add product
-                    </a>
-                </li>
-            <?php else: ?>
-                <li><a href="<?= htmlspecialchars($base) ?>/login">Login</a></li>
-                <li><a href="<?= htmlspecialchars($base) ?>/register">Register</a></li>
-            <?php endif; ?>
-            <?php if (Auth::isAdmin()): ?>
-                <li><a href="<?= htmlspecialchars($base) ?>/admin/login">Admin</a></li>
-            <?php endif; ?>
-        </ul>
+$links = [
+    '/'           => 'Home',
+    '/catalog'    => 'Catalog',
+    '/promotions' => 'Promotions',
+    '/gallery'    => 'Gallery',
+    '/contact'    => 'Contact',
+];
+?>
+<header class="topbar">
+
+    <a class="topbar-logo" href="<?= htmlspecialchars($base) ?>/" aria-label="Computer Shop, home">CyberTech</a>
+
+    <nav class="topbar__nav" aria-label="Main">
+        <?php foreach ($links as $path => $label): ?>
+            <a class="nav-btn" href="<?= htmlspecialchars($base . $path) ?>"<?= $current === $path ? ' aria-current="page"' : '' ?>><?= $label ?></a>
+        <?php endforeach; ?>
     </nav>
+
+    <?php if (Auth::isAdmin()): ?>
+        <a class="nav-btn" href="<?= htmlspecialchars($base) ?>/admin">Admin</a>
+    <?php endif; ?>
+
+    <div class="topbar__tools">
+
+        <form class="header-search" role="search" method="get" action="<?= htmlspecialchars($base) ?>/catalog">
+            <label class="visually-hidden" for="header-search">Search products</label>
+            <input id="header-search" type="search" name="name" maxlength="100" placeholder="Search...">
+            <button class="icon-btn" type="submit" aria-label="Search">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </form>
+
+        <?php if (Auth::check()): ?>
+
+            <span class="avatar" title="<?= htmlspecialchars(Auth::user()['username']) ?>"><?= htmlspecialchars(mb_strtoupper(mb_substr(Auth::user()['username'], 0, 1))) ?></span>
+
+            <form method="post" action="<?= htmlspecialchars($base) ?>/logout">
+                <?= Csrf::field() ?>
+                <button class="square-btn" type="submit">Logout</button>
+            </form>
+
+        <?php else: ?>
+
+            <a class="square-btn" href="<?= htmlspecialchars($base) ?>/login" aria-label="Login">Login</a>
+            <a class="square-btn" href="<?= htmlspecialchars($base) ?>/register">Register</a>
+
+        <?php endif; ?>
+
+    </div>
 </header>

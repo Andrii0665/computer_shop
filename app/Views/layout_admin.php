@@ -5,8 +5,13 @@
 </head>
 <body>
     <?php require __DIR__ . '/partials/header_admin.php'; ?>
-    <?php require __DIR__ . '/partials/flash.php'; ?>
 
-    <main><?= $content ?></main>
+    <div class="admin-wrap">
+        <?php require __DIR__ . '/partials/flash.php'; ?>
+
+        <main class="panel" id="main">
+            <?= $content ?>
+        </main>
+    </div>
 </body>
 </html>

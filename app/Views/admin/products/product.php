@@ -1,6 +1,15 @@
 
 <h1>Products</h1>
 
+<div class="admin-page-heading">
+    <a
+        class="button"
+        href="<?= htmlspecialchars($base) ?>/admin/products/create"
+    >
+        + Add product
+    </a>
+</div>
+
 <?php if (empty($products)): ?>
 
     <p>No products found.</p>
@@ -122,5 +131,4 @@
         </table>
 
     </div>
-
 <?php endif; ?>

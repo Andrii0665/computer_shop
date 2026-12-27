@@ -81,6 +81,9 @@ $router->post('/admin/users/role',   [AdminUsersController::class, 'changeRole']
 $router->post('/admin/users/block',  [AdminUsersController::class, 'block']);
 $router->post('/admin/users/delete', [AdminUsersController::class, 'delete']);
 
+$router->get('/admin/products/create', [AdminProductController::class, 'create']);
+$router->post('/admin/products/create', [AdminProductController::class, 'store']);
+
 $router->get('/product/fragment', [PageController::class, 'productFragment']);
 $router->get('/product/json',     [PageController::class, 'productJson']);
 

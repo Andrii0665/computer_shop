@@ -14,12 +14,12 @@ $hasDiscount = (int) $p['discount_percent'] > 0;
 
 ?>
 
-<article class="product-card">
+<a
+    class="product-card"
+    href="<?= htmlspecialchars($base) ?>/product?id=<?= (int) $p['id'] ?>"
+>
 
-    <a
-        class="product-card__image"
-        href="<?= htmlspecialchars($base) ?>/product?id=<?= (int) $p['id'] ?>"
-    >
+    <div class="product-card__image">
 
         <?php if ($imageUrl): ?>
 
@@ -44,7 +44,7 @@ $hasDiscount = (int) $p['discount_percent'] > 0;
 
         <?php endif; ?>
 
-    </a>
+    </div>
 
     <div class="product-card__body">
 
@@ -53,9 +53,7 @@ $hasDiscount = (int) $p['discount_percent'] > 0;
         </p>
 
         <h3>
-            <a href="<?= htmlspecialchars($base) ?>/product?id=<?= (int) $p['id'] ?>">
-                <?= htmlspecialchars($p['name']) ?>
-            </a>
+            <?= htmlspecialchars($p['name']) ?>
         </h3>
 
         <p class="product-card__manufacturer">
@@ -86,4 +84,4 @@ $hasDiscount = (int) $p['discount_percent'] > 0;
 
     </div>
 
-</article>
+</a>

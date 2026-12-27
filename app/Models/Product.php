@@ -204,11 +204,13 @@ class Product
     
     public static function gallery(): array
     {
-        return Database::all(
-            self::SELECT . '
-            WHERE p.is_active = 1
-            AND p.is_in_gallery = 1
-            ORDER BY p.created_at DESC'
+        return self::addPricingToList(
+            Database::all(
+                self::SELECT . '
+                WHERE p.is_active = 1
+                AND p.is_in_gallery = 1
+                ORDER BY p.created_at DESC'
+            )
         );
     }
 }

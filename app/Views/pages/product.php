@@ -84,12 +84,6 @@ $imageUrl = (
             <?= nl2br(htmlspecialchars((string) $product['description'])) ?>
         </p>
 
-        <form method="post" action="<?= htmlspecialchars($base) ?>/product">
-            <?= Csrf::field() ?>
-            <input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>">
-            <button type="submit">Add to gallery</button>
-        </form>
-
         <a href="<?= htmlspecialchars($base) ?>/catalog">
             Back to catalog
         </a>
