@@ -73,7 +73,7 @@
         type="text"
         name="new_category"
         maxlength="100"
-        placeholder="Название новой категории"
+        placeholder="New category name"
     >
 
     <hr>
@@ -100,7 +100,7 @@
         type="text"
         name="new_manufacturer"
         maxlength="100"
-        placeholder="Название производителя"
+        placeholder="Manufacturer name"
     >
 
     <label for="new_country">Country of origin</label>
@@ -110,7 +110,7 @@
         id="new_country"
         name="new_country"
         maxlength="60"
-        placeholder="Например, Poland"
+        placeholder="For example, Poland"
     >
 
     <hr>

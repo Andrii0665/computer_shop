@@ -1,8 +1,15 @@
-
 <?php
 
 class AdminProductController
 {
+    private const IMAGE_DIR = 'uploads/products/';
+
+    private const IMAGE_TYPES = [
+        'image/jpeg' => 'jpg',
+        'image/png'  => 'png',
+        'image/webp' => 'webp',
+    ];
+
     public function index(): void
     {
         View::render('admin/products/product', [
@@ -131,26 +138,14 @@ class AdminProductController
         $newManufacturer = trim(Request::post('new_manufacturer'));
         $newCountry = trim(Request::post('new_country'));
 
-        $errors = [];
-
-        if (mb_strlen($name) < 2 || mb_strlen($name) > 200) {
-            $errors[] = 'The title must be between 2 and 200 characters long.';
-        }
-
-        if ($description === '') {
-            $errors[] = 'Enter a product description.';
-        }
-
-        if (!is_numeric($priceRaw) || (float)$priceRaw < 0) {
-            $errors[] = 'Please provide the correct price.';
-        }
-
-        if (!ctype_digit($stockRaw) || (int)$stockRaw < 0) {
-            $errors[] = 'The quantity must be an integer greater than or equal to 0.';
-        }
+        $errors = $this->validateBasics($name, $description, $priceRaw, $stockRaw);
 
         if ($categoryId === null && $newCategory === '') {
             $errors[] = 'Select a category or create a new one.';
+        }
+
+        if ($newCategory !== '' && Slug::make($newCategory) === '') {
+            $errors[] = 'Use latin letters or digits in the category name.';
         }
 
         if ($manufacturerId === null && $newManufacturer === '') {
@@ -167,21 +162,10 @@ class AdminProductController
 
         $image = $_FILES['image'] ?? null;
 
-        if (!$image || $image['error'] !== UPLOAD_ERR_OK) {
-            $errors[] = 'Загрузите изображение товара.';
-        } elseif ($image['size'] > 5 * 1024 * 1024) {
-            $errors[] = 'The image size must not exceed 5 MB.';
-        } else {
-            $info = @getimagesize($image['tmp_name']);
-            $mime = $info['mime'] ?? '';
+        $imageError = $this->imageError($image);
 
-            if (!$info || !in_array($mime, [
-                'image/jpeg',
-                'image/png',
-                'image/webp'
-            ], true)) {
-                $errors[] = 'Only JPG, PNG, and WEBP are allowed.';
-            }
+        if ($imageError !== null) {
+            $errors[] = $imageError;
         }
 
         if (!empty($errors)) {
@@ -258,39 +242,8 @@ class AdminProductController
                 ]
             );
 
-            $uploadDir = __DIR__ . '/../../../public/uploads/products';
-
-            if (!is_dir($uploadDir)) {
-                if (!mkdir($uploadDir, 0775, true) && !is_dir($uploadDir)) {
-                    throw new RuntimeException(
-                        'Не удалось создать папку: ' . $uploadDir
-                    );
-                }
-            }
-            
-            if (!is_writable($uploadDir)) {
-                throw new RuntimeException(
-                    'Нет прав на запись в папку: ' . $uploadDir
-                );
-            }
-
-            $info = getimagesize($image['tmp_name']);
-            $extensions = [
-                'image/jpeg' => 'jpg',
-                'image/png' => 'png',
-                'image/webp' => 'webp'
-            ];
-
-            $extension = $extensions[$info['mime']];
-            $filename = bin2hex(random_bytes(16)) . '.' . $extension;
-
-            $fullPath = $uploadDir . '/' . $filename;
-
-            if (!move_uploaded_file($image['tmp_name'], $fullPath)) {
-                throw new RuntimeException('Не удалось сохранить изображение.');
-            }
-
-            $savedFile = $fullPath;
+            $imagePath = $this->saveImage($image);
+            $savedFile = $this->imageFile($imagePath);
 
             Database::insert(
                 'INSERT INTO img_products
@@ -298,7 +251,7 @@ class AdminProductController
                 VALUES (:product_id, :img_path, 1)',
                 [
                     'product_id' => $productId,
-                    'img_path' => 'uploads/products/' . $filename
+                    'img_path' => $imagePath
                 ]
             );
 
@@ -337,8 +290,239 @@ class AdminProductController
             Flash::redirect(
                 '/admin/products/create',
                 'error',
-                'ОШИБКА: ' . $e->getMessage()
+                'Could not create the product. Please try again.'
             );
+        }
+    }
+
+    public function edit(): void
+    {
+        $id      = Request::getId();
+        $product = $id ? Product::findForEdit($id) : null;
+
+        if ($product === null) {
+            View::notFound();
+            return;
+        }
+
+        $this->showEditForm($product, $product);
+    }
+
+    public function update(): void
+    {
+        Csrf::check('/admin/products');
+
+        $id      = Request::postId();
+        $product = $id ? Product::findForEdit($id) : null;
+
+        if ($product === null) {
+            View::notFound();
+            return;
+        }
+
+        $values = [
+            'name'            => Request::post('name'),
+            'description'     => Request::post('description'),
+            'price'           => Request::post('price'),
+            'stock'           => Request::post('stock'),
+            'category_id'     => Request::postId('category_id'),
+            'manufacturer_id' => Request::postId('manufacturer_id'),
+        ];
+
+        $errors = $this->validateBasics($values['name'], $values['description'], $values['price'], $values['stock']);
+
+        if ($values['category_id'] === null || !Category::find($values['category_id'])) {
+            $errors[] = 'The selected category was not found.';
+        }
+
+        if ($values['manufacturer_id'] === null || !Manufacturer::find($values['manufacturer_id'])) {
+            $errors[] = 'The selected manufacturer was not found.';
+        }
+
+        $image    = $_FILES['image'] ?? null;
+        $newImage = $image !== null && $image['error'] !== UPLOAD_ERR_NO_FILE;
+
+        if ($newImage && ($imageError = $this->imageError($image)) !== null) {
+            $errors[] = $imageError;
+        }
+
+        if ($errors) {
+            $this->showEditForm($product, $values, $errors);
+            return;
+        }
+
+        $oldImages = [];
+        $imagePath = null;
+        $pdo       = Database::connection();
+        $pdo->beginTransaction();
+
+        try {
+            Product::update($id, $values);
+
+            if ($newImage) {
+                $oldImages = Product::images($id);
+                $imagePath = $this->saveImage($image);
+                Product::replaceImage($id, $imagePath);
+            }
+
+            $pdo->commit();
+        } catch (Throwable $e) {
+            $pdo->rollBack();
+
+            if ($imagePath !== null) {
+                $this->deleteImages([$imagePath]);
+            }
+
+            throw $e;
+        }
+
+        $this->deleteImages($oldImages);
+
+        AdminLog::write(
+            'update',
+            'product',
+            $id,
+            "{$values['name']}: price {$product['price']} -> {$values['price']}, stock {$product['stock']} -> {$values['stock']}"
+        );
+
+        Flash::redirect('/admin/products', 'success', 'Product saved.');
+    }
+
+    public function delete(): void
+    {
+        Csrf::check('/admin/products');
+
+        $id      = Request::postId();
+        $product = $id ? Product::findAny($id) : null;
+
+        if ($product === null) {
+            View::notFound();
+            return;
+        }
+
+        $images = Product::images($id);
+
+        Product::delete($id);
+        $this->deleteImages($images);
+
+        AdminLog::write('delete', 'product', $id, $product['name']);
+        Flash::redirect('/admin/products', 'success', 'Product deleted.');
+    }
+
+    public function gallery(): void
+    {
+        Csrf::check('/admin/products');
+
+        $id        = Request::postId();
+        $inGallery = Request::post('in_gallery');
+
+        if ($id === null || !in_array($inGallery, ['0', '1'], true)) {
+            Flash::redirect('/admin/products', 'error', 'Invalid request.');
+        }
+
+        $product = Product::findAny($id);
+
+        if ($product === null) {
+            View::notFound();
+            return;
+        }
+
+        Product::setGallery($id, $inGallery === '1');
+
+        AdminLog::write($inGallery === '1' ? 'gallery_add' : 'gallery_remove', 'product', $id, $product['name']);
+        Flash::redirect('/admin/products', 'success', 'Gallery updated.');
+    }
+
+    private function showEditForm(array $product, array $values, array $errors = []): void
+    {
+        View::render('admin/products/edit', [
+            'title'         => 'Edit product',
+            'product'       => $product,
+            'values'        => $values,
+            'errors'        => $errors,
+            'categories'    => Category::all(),
+            'manufacturers' => Manufacturer::all(),
+        ], 'layout_admin');
+    }
+
+    private function validateBasics(string $name, string $description, string $price, string $stock): array
+    {
+        $errors = [];
+
+        if (mb_strlen($name) < 2 || mb_strlen($name) > 200) {
+            $errors[] = 'The title must be between 2 and 200 characters long.';
+        }
+
+        if ($description === '') {
+            $errors[] = 'Enter a product description.';
+        }
+
+        if (!is_numeric($price) || (float) $price < 0 || (float) $price > 99999999.99) {
+            $errors[] = 'Please provide the correct price.';
+        }
+
+        if (!ctype_digit($stock) || (float) $stock > 1000000) {
+            $errors[] = 'The quantity must be an integer from 0 to 1000000.';
+        }
+
+        return $errors;
+    }
+
+    private function imageError(?array $image): ?string
+    {
+        if (!$image || $image['error'] !== UPLOAD_ERR_OK) {
+            return 'Upload a product image.';
+        }
+
+        if ($image['size'] > 5 * 1024 * 1024) {
+            return 'The image size must not exceed 5 MB.';
+        }
+
+        $info = @getimagesize($image['tmp_name']);
+
+        if (!$info || !isset(self::IMAGE_TYPES[$info['mime']])) {
+            return 'Only JPG, PNG, and WEBP are allowed.';
+        }
+
+        return null;
+    }
+
+    // Сохраняет загруженный файл и возвращает путь для img_products
+    private function saveImage(array $image): string
+    {
+        $path = self::IMAGE_DIR . bin2hex(random_bytes(16)) . '.'
+              . self::IMAGE_TYPES[getimagesize($image['tmp_name'])['mime']];
+        $file = $this->imageFile($path);
+        $dir  = dirname($file);
+
+        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new RuntimeException('Could not create the folder: ' . $dir);
+        }
+
+        if (!is_writable($dir)) {
+            throw new RuntimeException('The folder is not writable: ' . $dir);
+        }
+
+        if (!move_uploaded_file($image['tmp_name'], $file)) {
+            throw new RuntimeException('Could not save the image.');
+        }
+
+        return $path;
+    }
+
+    private function imageFile(string $path): string
+    {
+        return __DIR__ . '/../../../public/' . $path;
+    }
+
+    private function deleteImages(array $paths): void
+    {
+        foreach ($paths as $path) {
+            $file = $this->imageFile($path);
+
+            if (str_starts_with($path, self::IMAGE_DIR) && is_file($file)) {
+                unlink($file);
+            }
         }
     }
 }

@@ -1,4 +1,3 @@
-
 <?php
 
 class Product
@@ -70,6 +69,90 @@ class Product
              FROM products
              WHERE id = :id",
             ['id' => $id]
+        );
+    }
+
+    public static function findForEdit(int $id): ?array
+    {
+        return Database::one(self::SELECT . ' WHERE p.id = :id', ['id' => $id]);
+    }
+
+    /**
+     * Активные товары по списку id: id => товар.
+     * $lock блокирует строки до конца транзакции (оформление заказа).
+     */
+    public static function findMany(array $ids, bool $lock = false): array
+    {
+        if (!$ids) {
+            return [];
+        }
+
+        $marks = implode(', ', array_fill(0, count($ids), '?'));
+
+        $products = Database::all(
+            "SELECT * FROM products
+             WHERE is_active = 1 AND id IN ($marks)
+             ORDER BY id" . ($lock ? ' FOR UPDATE' : ''),
+            array_values($ids)
+        );
+
+        return array_column(self::addPricingToList($products), null, 'id');
+    }
+
+    public static function changeStock(int $id, int $delta): void
+    {
+        Database::run(
+            'UPDATE products SET stock = stock + :delta WHERE id = :id',
+            ['delta' => $delta, 'id' => $id]
+        );
+    }
+
+    public static function update(int $id, array $data): void
+    {
+        Database::run(
+            'UPDATE products
+             SET name = :name, description = :description, price = :price, stock = :stock,
+                 category_id = :category_id, manufacturer_id = :manufacturer_id
+             WHERE id = :id',
+            [
+                'name'            => $data['name'],
+                'description'     => $data['description'],
+                'price'           => $data['price'],
+                'stock'           => $data['stock'],
+                'category_id'     => $data['category_id'],
+                'manufacturer_id' => $data['manufacturer_id'],
+                'id'              => $id,
+            ]
+        );
+    }
+
+    public static function images(int $id): array
+    {
+        return array_column(
+            Database::all('SELECT img_path FROM img_products WHERE product_id = :id', ['id' => $id]),
+            'img_path'
+        );
+    }
+
+    public static function replaceImage(int $id, string $path): void
+    {
+        Database::run('DELETE FROM img_products WHERE product_id = :id', ['id' => $id]);
+        Database::insert(
+            'INSERT INTO img_products (product_id, img_path, is_main) VALUES (:id, :path, 1)',
+            ['id' => $id, 'path' => $path]
+        );
+    }
+
+    public static function delete(int $id): void
+    {
+        Database::run('DELETE FROM products WHERE id = :id', ['id' => $id]);
+    }
+
+    public static function setGallery(int $id, bool $inGallery): void
+    {
+        Database::run(
+            'UPDATE products SET is_in_gallery = :gallery WHERE id = :id',
+            ['gallery' => (int) $inGallery, 'id' => $id]
         );
     }
 

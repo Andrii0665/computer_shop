@@ -11,7 +11,7 @@ $links = [
 ?>
 <header class="topbar">
 
-    <a class="topbar-logo" href="<?= htmlspecialchars($base) ?>/" aria-label="Computer Shop, home">CyberTech</a>
+    <a class="topbar-logo" href="<?= htmlspecialchars($base) ?>/" aria-label="KompSklep, home">Komp<span>Sklep</span></a>
 
     <nav class="topbar__nav" aria-label="Main">
         <?php foreach ($links as $path => $label): ?>
@@ -36,7 +36,11 @@ $links = [
             </button>
         </form>
 
+        <a class="square-btn" href="<?= htmlspecialchars($base) ?>/cart">Cart (<?= Cart::count() ?>)</a>
+
         <?php if (Auth::check()): ?>
+
+            <a class="square-btn" href="<?= htmlspecialchars($base) ?>/orders">Orders</a>
 
             <span class="avatar" title="<?= htmlspecialchars(Auth::user()['username']) ?>"><?= htmlspecialchars(mb_strtoupper(mb_substr(Auth::user()['username'], 0, 1))) ?></span>
 

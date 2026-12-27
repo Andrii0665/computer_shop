@@ -1,11 +1,12 @@
 button,
-.button {
+.button,
+.button:visited {
     display: inline-block;
     padding: 0.55rem 1.1rem;
     border: 0;
     border-radius: var(--radius-s);
-    background: var(--c-pink);
-    color: var(--c-text);
+    background: var(--c-accent);
+    color: var(--c-white);
     font: inherit;
     font-weight: 600;
     text-align: center;
@@ -14,7 +15,7 @@ button,
 
 button:hover,
 .button:hover {
-    background: #ad7a7a;
+    background: var(--c-accent-2);
 }
 
 label {
@@ -27,7 +28,7 @@ select,
 textarea {
     width: 100%;
     padding: 0.55rem 0.75rem;
-    border: 2px solid transparent;
+    border: 1px solid #aeb7be;
     border-radius: var(--radius-s);
     background: var(--c-white);
     color: var(--c-text);
@@ -78,13 +79,13 @@ input[type="radio"] {
 .flash {
     margin: 0 0 var(--gap);
     padding: 0.75rem 1rem;
-    border-left: 6px solid var(--c-line);
+    border-left: 4px solid var(--c-line);
     border-radius: var(--radius-s);
-    background: var(--c-bar);
+    background: var(--c-white);
 }
 
 .flash-success { border-left-color: #2e7d32; }
-.flash-error   { border-left-color: var(--c-sale); }
+.flash-error   { border-left-color: var(--c-error); }
 
 .product-grid {
     display: grid;
@@ -127,8 +128,13 @@ input[type="radio"] {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    border: 1px solid var(--c-line);
     border-radius: var(--radius-m);
-    background: var(--c-bar);
+    background: var(--c-white);
+}
+
+.product-card:hover {
+    border-color: var(--c-accent);
 }
 
 .product-card__image {
@@ -153,24 +159,21 @@ input[type="radio"] {
     place-items: center;
     width: 100%;
     height: 100%;
-    color: #5c5c5c;
+    color: var(--c-muted);
     font-size: 0.9rem;
 }
 
 .product-card__body {
     flex: 1;
-    min-height: 62px;
-    margin-top: 8px;
-    padding: 10px 12px 12px;
-    border-radius: var(--radius-m);
-    background: var(--c-pink);
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px 14px;
 }
 
 .product-card__category {
     margin: 0 0 0.15rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    color: var(--c-muted);
+    font-size: 0.85rem;
 }
 
 .product-card__body h3 {
@@ -189,6 +192,7 @@ input[type="radio"] {
 
 .product-card__manufacturer {
     margin: 0;
+    color: var(--c-muted);
     font-size: 0.85rem;
 }
 
@@ -201,8 +205,13 @@ input[type="radio"] {
     font-size: 1.05rem;
 }
 
+.product-card .product-price {
+    margin-top: auto;
+    padding-top: 0.6rem;
+}
+
 .product-price__old {
-    color: #262626;
+    color: var(--c-muted);
     font-size: 0.85rem;
     text-decoration: line-through;
 }
@@ -216,9 +225,9 @@ input[type="radio"] {
     top: 8px;
     left: 8px;
     padding: 0.15rem 0.55rem;
-    border-radius: 999px;
+    border-radius: var(--radius-s);
     background: var(--c-sale);
-    color: var(--c-white);
+    color: var(--c-text);
     font-size: 0.85rem;
     font-weight: 700;
 }
@@ -240,31 +249,32 @@ input[type="radio"] {
     min-width: 2.5rem;
     padding: 0.4rem 0.7rem;
     border-radius: var(--radius-s);
-    background: var(--c-bar);
+    background: var(--c-page);
     text-align: center;
 }
 
 .pagination strong {
-    background: var(--c-pink);
+    background: var(--c-accent);
+    color: var(--c-white);
 }
 
 /* ===== Таблицы ===== */
 table {
     width: 100%;
     border-collapse: collapse;
-    background: var(--c-bar);
+    background: var(--c-white);
 }
 
 th,
 td {
     padding: 0.6rem 0.8rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    border-bottom: 1px solid var(--c-line);
     text-align: left;
     vertical-align: middle;
 }
 
 th {
-    background: var(--c-pink);
+    background: var(--c-soft);
 }
 
 .admin-table-wrap {

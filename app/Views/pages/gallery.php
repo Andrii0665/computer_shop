@@ -2,7 +2,7 @@
 
 <?php if (empty($products)): ?>
 
-    <p>No user products yet.</p>
+    <p>No products in the gallery yet.</p>
 
 <?php else: ?>
 

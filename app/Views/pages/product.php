@@ -84,7 +84,22 @@ $imageUrl = (
             <?= nl2br(htmlspecialchars((string) $product['description'])) ?>
         </p>
 
-        <a href="<?= htmlspecialchars($base) ?>/catalog">
+        <?php if ((int) $product['stock'] > 0): ?>
+            <form class="add-to-cart" method="post" action="<?= htmlspecialchars($base) ?>/cart/add">
+                <?= Csrf::field() ?>
+                <input type="hidden" name="id" value="<?= (int) $product['id'] ?>">
+
+                <label for="quantity">Quantity</label>
+                <input class="quantity-input" id="quantity" type="number" name="quantity"
+                       min="1" max="<?= (int) $product['stock'] ?>" step="1" value="1" required>
+
+                <button type="submit">Add to cart</button>
+            </form>
+        <?php else: ?>
+            <p><strong>Out of stock</strong></p>
+        <?php endif; ?>
+
+        <a class="text-link" href="<?= htmlspecialchars($base) ?>/catalog">
             Back to catalog
         </a>
 

@@ -84,6 +84,25 @@ $router->post('/admin/users/delete', [AdminUsersController::class, 'delete']);
 $router->get('/admin/products/create', [AdminProductController::class, 'create']);
 $router->post('/admin/products/create', [AdminProductController::class, 'store']);
 
+$router->get('/admin/products/edit',     [AdminProductController::class, 'edit']);
+$router->post('/admin/products/edit',    [AdminProductController::class, 'update']);
+$router->post('/admin/products/delete',  [AdminProductController::class, 'delete']);
+$router->post('/admin/products/gallery', [AdminProductController::class, 'gallery']);
+
+$router->get('/admin/orders',         [AdminOrderController::class, 'index']);
+$router->get('/admin/orders/view',    [AdminOrderController::class, 'show']);
+$router->post('/admin/orders/status', [AdminOrderController::class, 'changeStatus']);
+
+$router->get('/cart',         [CartController::class, 'show']);
+$router->post('/cart/add',    [CartController::class, 'add']);
+$router->post('/cart/update', [CartController::class, 'update']);
+$router->post('/cart/remove', [CartController::class, 'remove']);
+
+$router->get('/checkout',  [OrderController::class, 'showCheckout']);
+$router->post('/checkout', [OrderController::class, 'checkout']);
+$router->get('/orders',    [OrderController::class, 'index']);
+$router->get('/order',     [OrderController::class, 'show']);
+
 $router->get('/product/fragment', [PageController::class, 'productFragment']);
 $router->get('/product/json',     [PageController::class, 'productJson']);
 

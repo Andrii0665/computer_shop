@@ -30,6 +30,7 @@
     place-items: center;
     aspect-ratio: 1 / 1;
     overflow: hidden;
+    border: 1px solid var(--c-line);
     border-radius: var(--radius-l);
     background: var(--c-white);
 }
@@ -49,7 +50,7 @@
 .product-details {
     padding: 1rem;
     border-radius: var(--radius-m);
-    background: var(--c-bar);
+    background: var(--c-soft);
 }
 
 @media (max-width: 760px) {
@@ -63,7 +64,6 @@ body.plain {
     place-items: center;
     min-height: 100vh;
     padding: 16px;
-    background: linear-gradient(to bottom, var(--grad-top), var(--grad-bottom));
 }
 
 .panel--narrow {
@@ -71,7 +71,7 @@ body.plain {
 }
 
 .admin-header {
-    background: #2b2b2b;
+    background: var(--c-dark);
     color: var(--c-white);
 }
 
@@ -91,14 +91,14 @@ body.plain {
     padding: 0.4rem 0.8rem;
     border: 0;
     border-radius: var(--radius-s);
-    background: #444;
+    background: transparent;
     color: var(--c-white);
     font: inherit;
 }
 
 .admin-header a:hover,
 .admin-header button:hover {
-    background: #5a5a5a;
+    background: var(--c-dark-2);
 }
 
 .admin-wrap {
@@ -132,4 +132,47 @@ body.plain {
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 1rem;
+}
+
+.admin-preview {
+    width: 180px;
+    margin-top: 0.75rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-s);
+}
+
+/* ===== Корзина и заказы ===== */
+.text-link {
+    text-decoration: underline;
+}
+
+.order-heading {
+    margin-top: 1.25rem;
+}
+
+.panel > .cart-form {
+    max-width: none;
+}
+
+.panel > .cart-form button {
+    margin-top: 0;
+}
+
+.quantity-input {
+    width: 6rem;
+}
+
+.cart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.add-to-cart {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
 }

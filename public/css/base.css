@@ -1,26 +1,39 @@
-/* ===== Цвета и размеры (сняты с макета) ===== */
+/* ===== Цвета и размеры ===== */
 :root {
-    --c-bar:       #e6e0c2;
-    --c-tan:       #d8b58b;
-    --c-pink:      #bf8e8e;
+    --c-page:      #eceff2;
     --c-white:     #ffffff;
-    --c-text:      #1b1b1b;
-    --c-line:      #737373;
-    --c-accent:    #9747ff;
-    --c-sale:      #b3261e;
-    --c-sale-dark: #5f0c0c;
-    --c-error:     #8a1c1c;
+    --c-soft:      #f4f6f8;
+    --c-dark:      #1e2830;
+    --c-dark-2:    #33414c;
+    --c-text:      #1d242a;
+    --c-muted:     #5d6871;
+    --c-line:      #d3d9de;
+    --c-accent:    #1557b8;
+    --c-accent-2:  #0f4390;
+    --c-sale:      #ffd21f;
+    --c-sale-dark: #c02616;
+    --c-error:     #b3261e;
 
-    --grad-top:    #8a4090;
-    --grad-bottom: #fcd62f;
-
-    --radius-s: 8px;
-    --radius-m: 14px;
-    --radius-l: 18px;
+    --radius-s: 4px;
+    --radius-m: 6px;
+    --radius-l: 6px;
 
     --gap:      24px;
     --topbar-h: 62px;
-    --side-w:   clamp(220px, 22vw, 280px);
+    --side-w:   260px;
+
+    /* Ширина содержимого одна на всех страницах, чтобы при переходах ничего не прыгало */
+    --edge:     max(16px, calc((100% - 1280px) / 2));
+}
+
+@font-face {
+    font-family: "Russo One";
+    src: url("../fonts/russo-one.woff2") format("woff2");
+    font-display: block;
+}
+
+html {
+    scrollbar-gutter: stable;
 }
 
 *,
@@ -35,7 +48,7 @@ body {
     font-size: 16px;
     line-height: 1.5;
     color: var(--c-text);
-    background: var(--c-bar);
+    background: var(--c-page);
 }
 
 img {

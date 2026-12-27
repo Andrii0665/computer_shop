@@ -28,7 +28,10 @@
                     <th>Manufacturer</th>
                     <th>Price</th>
                     <th>Discount</th>
+                    <th>Stock</th>
                     <th>Active</th>
+                    <th>Gallery</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -92,6 +95,8 @@
 
                         </td>
 
+                        <td><?= (int) $p['stock'] ?></td>
+
                         <td>
 
                             <form
@@ -120,6 +125,28 @@
 
                             </form>
 
+                        </td>
+
+                        <td>
+                            <form method="post" action="<?= htmlspecialchars($base) ?>/admin/products/gallery">
+                                <?= Csrf::field() ?>
+                                <input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
+                                <input type="hidden" name="in_gallery" value="<?= $p['is_in_gallery'] ? '0' : '1' ?>">
+                                <button type="submit"><?= $p['is_in_gallery'] ? 'Remove' : 'Add' ?></button>
+                            </form>
+                        </td>
+
+                        <td>
+                            <div class="admin-inline-form">
+                                <a class="button" href="<?= htmlspecialchars($base) ?>/admin/products/edit?id=<?= (int) $p['id'] ?>">Edit</a>
+
+                                <form method="post" action="<?= htmlspecialchars($base) ?>/admin/products/delete"
+                                      onsubmit="return confirm('Delete this product?')">
+                                    <?= Csrf::field() ?>
+                                    <input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
+                                    <button type="submit">Delete</button>
+                                </form>
+                            </div>
                         </td>
 
                     </tr>

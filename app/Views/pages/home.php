@@ -1,5 +1,5 @@
 
-<h1>Computer Shop</h1>
+<h1>Computers and components</h1>
 
 <?php foreach ($sections as $section): ?>
 

@@ -45,7 +45,7 @@ class AuthController
         $id = User::create($username, $email, $password);
 
         Auth::login($id);
-        View::redirect('/');
+        $this->redirectAfterLogin();
     }
 
     public function showLogin(): void
@@ -77,7 +77,7 @@ class AuthController
         }
 
         Auth::login((int) $user['id']);
-        View::redirect('/');
+        $this->redirectAfterLogin();
     }
 
     public function logout(): void
@@ -88,6 +88,15 @@ class AuthController
 
         Auth::logout();
         View::redirect('/');
+    }
+
+    // Возвращает туда, откуда отправили на вход (например, к оформлению заказа)
+    private function redirectAfterLogin(): void
+    {
+        $path = $_SESSION['after_login'] ?? '/';
+        unset($_SESSION['after_login']);
+
+        View::redirect($path);
     }
 
     private function renderRegister(array $errors = [], array $old = []): void

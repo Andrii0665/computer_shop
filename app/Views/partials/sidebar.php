@@ -7,8 +7,6 @@
             <h2 id="side-offers-title">Special offers</h2>
             <p>Discounts on selected hardware.</p>
             <a class="button" href="<?= htmlspecialchars($base) ?>/promotions">See offers</a>
-
-            <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
         </section>
 
         <nav class="side-panel" aria-labelledby="side-categories-title">

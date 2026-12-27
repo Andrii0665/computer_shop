@@ -23,12 +23,16 @@ CREATE TABLE products (
     price DECIMAL(10, 2) NOT NULL CHECK (price >= 0),
     stock INT NOT NULL DEFAULT 0,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
+    discount_percent TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    is_in_gallery TINYINT(1) NOT NULL DEFAULT 0,
     category_id INT NOT NULL,
     manufacturer_id INT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_products_price (price),
     INDEX idx_products_name (name),
+    FOREIGN KEY (category_id) REFERENCES categories(id),
+    FOREIGN KEY (manufacturer_id) REFERENCES manufacturers(id)
 );
 
 CREATE TABLE vidiocards (
@@ -89,6 +93,34 @@ CREATE TABLE users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NULL,
+    customer_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    address VARCHAR(200) NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    postal_code VARCHAR(10) NOT NULL,
+    comment VARCHAR(500) NULL,
+    total DECIMAL(12, 2) NOT NULL,
+    status ENUM('new', 'processing', 'shipped', 'completed', 'cancelled') NOT NULL DEFAULT 'new',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_orders_status (status),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    product_id INT NULL,
+    product_name VARCHAR(200) NOT NULL,
+    unit_price DECIMAL(10, 2) NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
+);
+
 CREATE TABLE IF NOT EXISTS admin_log (
     id INT AUTO_INCREMENT PRIMARY KEY,
     admin_id INT NULL,
@@ -138,12 +170,12 @@ INSERT INTO products (name, slug, description, price, stock, category_id, manufa
 ('Corsair Vengeance LPX 16GB DDR4', 'corsair-vengeance-lpx-16gb-ddr4', 'High-performance RAM for gaming and multitasking', 79.99, 30, 4, 6);
 
 INSERT INTO img_products (product_id, img_path, is_main) VALUES
-(1, 'images/', 1),
-(2, 'images/', 1),
-(3, 'images/', 1),
-(4, 'images/', 1),
-(5, 'images/', 1),
-(6, 'images/', 1);
+(1, 'images/products/dell-xps-13.jpg', 1),
+(2, 'images/products/hp-spectre-x360.jpg', 1),
+(3, 'images/products/asus-rog-strix.jpg', 1),
+(4, 'images/products/msi-optix-mag272cqr.jpg', 1),
+(5, 'images/products/gigabyte-rtx-3080.png', 1),
+(6, 'images/products/corsair-vengeance-lpx.jpg', 1);
 
 INSERT INTO products_attributes (product_id, attribute_name, attribute_value) VALUES
 (1, 'Processor', 'Intel Core i7'),
