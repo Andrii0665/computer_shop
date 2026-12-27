@@ -1,0 +1,3 @@
+ALTER TABLE messages
+    ADD COLUMN user_id INT NULL AFTER id,
+    ADD FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL;

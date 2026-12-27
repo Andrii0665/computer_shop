@@ -4,6 +4,7 @@ class AuthController
 {
     public function showRegister(): void
     {
+        $this->rememberReturn();
         $this->renderRegister();
     }
 
@@ -50,6 +51,7 @@ class AuthController
 
     public function showLogin(): void
     {
+        $this->rememberReturn();
         $this->renderLogin();
     }
 
@@ -88,6 +90,15 @@ class AuthController
 
         Auth::logout();
         View::redirect('/');
+    }
+
+    private function rememberReturn(): void
+    {
+        $returnTo = Request::get('return');
+
+        if (preg_match('~^/(contact|product\?id=\d+)$~D', $returnTo)) {
+            $_SESSION['after_login'] = $returnTo;
+        }
     }
 
     private function redirectAfterLogin(): void

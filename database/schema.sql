@@ -135,12 +135,14 @@ CREATE TABLE IF NOT EXISTS admin_log (
 
 CREATE TABLE messages (
     id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NULL,
     product_id INT NULL,
     name VARCHAR(50) NOT NULL,
     email VARCHAR(100) NOT NULL,
     message TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 );
 
 CREATE TABLE migrations (
@@ -158,7 +160,8 @@ INSERT INTO migrations (migration) VALUES
 ('006_add_categories.sql'),
 ('007_add_manufacturers.sql'),
 ('008_add_products.sql'),
-('009_add_product_photos.sql');
+('009_add_product_photos.sql'),
+('010_add_user_to_messages.sql');
 
 INSERT INTO categories (name, slug) VALUES
 ('Laptopy', 'laptopy'),

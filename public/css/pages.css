@@ -218,3 +218,26 @@ button + .out-of-stock {
     min-width: 280px;
     overflow-wrap: anywhere;
 }
+
+.my-messages {
+    max-width: 32rem;
+    padding: 0;
+    list-style: none;
+}
+
+.my-messages li {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    background: var(--c-soft);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-s);
+    overflow-wrap: anywhere;
+}
+
+.my-messages small {
+    color: var(--c-muted);
+}
+
+.my-messages p {
+    margin: 0.25rem 0 0;
+}

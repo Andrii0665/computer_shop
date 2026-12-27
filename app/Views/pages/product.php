@@ -113,13 +113,8 @@ $imageUrl = (
 
 <?php if ((int) $product['stock'] <= 0): ?>
     <?php
-    $user   = Auth::user();
     $errors = [];
-    $old    = [
-        'name'    => $user['username'] ?? '',
-        'email'   => $user['email'] ?? '',
-        'message' => 'When will this product be back in stock?',
-    ];
+    $old    = ['message' => $messages ? '' : 'When will this product be back in stock?'];
     ?>
 
     <h2 class="order-heading">Ask about availability</h2>

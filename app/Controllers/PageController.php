@@ -108,9 +108,12 @@ class PageController
             return;
         }
 
+        $user = Auth::user();
+
         View::render('pages/product', [
-            'title'   => $product['name'],
-            'product' => $product,
+            'title'    => $product['name'],
+            'product'  => $product,
+            'messages' => $user ? Message::forUser((int) $user['id'], (int) $product['id']) : [],
         ]);
     }
 
