@@ -55,7 +55,7 @@
                             <?= htmlspecialchars($p['manufacturer']) ?>
                         </td>
 
-                        <td>
+                        <td class="nowrap">
                             <?= number_format((float) $p['price'], 2) ?> zł
                         </td>
 

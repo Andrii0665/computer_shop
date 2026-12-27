@@ -11,11 +11,12 @@ $imageUrl = (
     : null;
 
 $hasDiscount = (int) $p['discount_percent'] > 0;
+$outOfStock  = (int) $p['stock'] <= 0;
 
 ?>
 
 <a
-    class="product-card"
+    class="product-card<?= $outOfStock ? ' product-card--out' : '' ?>"
     href="<?= htmlspecialchars($base) ?>/product?id=<?= (int) $p['id'] ?>"
 >
 
@@ -26,6 +27,7 @@ $hasDiscount = (int) $p['discount_percent'] > 0;
             <img
                 src="<?= htmlspecialchars($imageUrl) ?>"
                 alt="<?= htmlspecialchars($p['name']) ?>"
+                decoding="sync"
             >
 
         <?php else: ?>
@@ -77,6 +79,12 @@ $hasDiscount = (int) $p['discount_percent'] > 0;
                 <strong>
                     <?= number_format((float) $p['price'], 2) ?> zł
                 </strong>
+
+            <?php endif; ?>
+
+            <?php if ($outOfStock): ?>
+
+                <span class="out-of-stock">Out of stock</span>
 
             <?php endif; ?>
 

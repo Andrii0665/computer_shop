@@ -90,7 +90,6 @@ class AuthController
         View::redirect('/');
     }
 
-    // Возвращает туда, откуда отправили на вход (например, к оформлению заказа)
     private function redirectAfterLogin(): void
     {
         $path = $_SESSION['after_login'] ?? '/';

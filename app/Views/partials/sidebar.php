@@ -1,4 +1,4 @@
-<?php $activeCategory = (int) Request::get('category'); ?>
+<?php $activeCategories = Request::getIds('category'); ?>
 
 <aside class="shell__side" aria-label="Offers and categories">
     <div class="side-stack">
@@ -9,21 +9,30 @@
             <a class="button" href="<?= htmlspecialchars($base) ?>/promotions">See offers</a>
         </section>
 
-        <nav class="side-panel" aria-labelledby="side-categories-title">
+        <form class="side-panel" id="category-filter" method="get" action="<?= htmlspecialchars($base) ?>/catalog">
             <h2 id="side-categories-title">Categories</h2>
 
-            <ul>
-                <li><a href="<?= htmlspecialchars($base) ?>/catalog">All products</a></li>
+            <?php if (Request::get('name') !== ''): ?>
+                <input type="hidden" name="name" value="<?= htmlspecialchars(Request::get('name')) ?>">
+            <?php endif; ?>
 
+            <ul role="group" aria-labelledby="side-categories-title">
                 <?php foreach ($sideCategories as $c): ?>
                     <li>
-                        <a href="<?= htmlspecialchars($base) ?>/catalog?category=<?= (int) $c['id'] ?>"<?= $activeCategory === (int) $c['id'] ? ' aria-current="page"' : '' ?>>
+                        <label>
+                            <input type="checkbox" name="category[]" value="<?= (int) $c['id'] ?>"<?= in_array((int) $c['id'], $activeCategories, true) ? ' checked' : '' ?>>
                             <?= htmlspecialchars($c['name']) ?>
-                        </a>
+                        </label>
                     </li>
                 <?php endforeach; ?>
             </ul>
-        </nav>
+
+            <noscript><button type="submit">Show</button></noscript>
+
+            <a class="text-link" href="<?= htmlspecialchars($base) ?>/catalog">All products</a>
+        </form>
 
     </div>
 </aside>
+
+<script src="<?= htmlspecialchars($base) ?>/js/filter.js" defer></script>

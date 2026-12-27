@@ -189,19 +189,32 @@
     list-style: none;
 }
 
-.side-panel a {
-    display: block;
-    padding: 8px 10px;
+.side-panel label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
     border-radius: var(--radius-s);
+    font-weight: 400;
+    cursor: pointer;
 }
 
-.side-panel a:hover {
+.side-panel label:hover {
     background: var(--c-page);
 }
 
-.side-panel a[aria-current="page"] {
-    background: var(--c-accent);
-    color: var(--c-white);
+.side-panel input[type="checkbox"] {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--c-accent);
+    cursor: pointer;
+}
+
+.side-panel .text-link {
+    display: inline-block;
+    margin: 10px 8px 0;
 }
 
 .site-footer {
@@ -303,6 +316,7 @@
 
     .search {
         display: flex;
+        max-width: none;
     }
 
     .topbar-logo {

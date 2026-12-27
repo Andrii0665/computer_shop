@@ -71,8 +71,8 @@ class PageController
     public function gallery(): void
     {
         View::render('pages/gallery', $this->withSidebar([
-            'title'    => 'Gallery',
-            'products' => Product::gallery(),
+            'title'  => 'Gallery',
+            'photos' => Product::gallery(),
         ]));
     }
 
@@ -88,7 +88,7 @@ class PageController
     {
         $products = Product::search([
             'name'         => mb_substr(Request::get('name'), 0, 100),
-            'category'     => (int) Request::get('category'),
+            'categories'   => Request::getIds('category'),
             'manufacturer' => (int) Request::get('manufacturer'),
         ]);
 
@@ -149,27 +149,6 @@ class PageController
             'stock'            => (int) $product['stock'],
             'description'      => (string) $product['description'],
         ]);
-    }
-
-    public function addToGallery(): void
-    {
-        $id = (int) Request::post('product_id');
-
-        if (!Auth::check()) {
-            Flash::redirect('/login', 'error', 'Please log in first.');
-            return;
-        }
-
-        Csrf::check('/product?id=' . $id);
-
-        if ($id <= 0 || Product::find($id) === null) {
-            View::notFound();
-            return;
-        }
-
-        Product::addToGallery($id);
-
-        Flash::redirect('/product?id=' . $id, 'success', 'Product added to gallery.');
     }
 
     private function withSidebar(array $data): array

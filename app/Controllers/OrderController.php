@@ -88,7 +88,6 @@ class OrderController
         $id    = Request::getId();
         $order = $id ? Order::find($id) : null;
 
-        // Чужой заказ выглядит так же, как несуществующий
         if ($order === null || (int) $order['user_id'] !== (int) Auth::user()['id']) {
             View::notFound();
             return;

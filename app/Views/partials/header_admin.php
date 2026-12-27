@@ -6,6 +6,7 @@
             <li><a href="<?= htmlspecialchars($base) ?>/admin/orders">Orders</a></li>
             <li><a href="<?= htmlspecialchars($base) ?>/admin/categories">Categories</a></li>
             <li><a href="<?= htmlspecialchars($base) ?>/admin/manufacturers">Manufacturers</a></li>
+            <li><a href="<?= htmlspecialchars($base) ?>/admin/messages">Messages</a></li>
             <li><a href="<?= htmlspecialchars($base) ?>/admin/users">Users</a></li>
             <li><a href="<?= htmlspecialchars($base) ?>/">View site</a></li>
             <li>

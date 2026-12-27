@@ -1,6 +1,5 @@
 <?php
 
-// Корзина хранится в сессии: id товара => количество
 class Cart
 {
     public static function quantities(): array
@@ -32,10 +31,6 @@ class Cart
         return array_sum(self::quantities());
     }
 
-    /**
-     * Строки корзины с актуальными ценами из базы.
-     * Скрытые и удалённые товары из корзины убираются.
-     */
     public static function lines(): array
     {
         $products = Product::findMany(array_keys(self::quantities()));

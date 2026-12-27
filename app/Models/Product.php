@@ -77,10 +77,6 @@ class Product
         return Database::one(self::SELECT . ' WHERE p.id = :id', ['id' => $id]);
     }
 
-    /**
-     * Активные товары по списку id: id => товар.
-     * $lock блокирует строки до конца транзакции (оформление заказа).
-     */
     public static function findMany(array $ids, bool $lock = false): array
     {
         if (!$ids) {
@@ -200,9 +196,15 @@ class Product
             $params['name'] = '%' . $filters['name'] . '%';
         }
 
-        if (!empty($filters['category'])) {
-            $where[] = 'p.category_id = :category';
-            $params['category'] = (int) $filters['category'];
+        if (!empty($filters['categories'])) {
+            $marks = [];
+
+            foreach (array_values($filters['categories']) as $i => $categoryId) {
+                $marks[] = ":category$i";
+                $params["category$i"] = (int) $categoryId;
+            }
+
+            $where[] = 'p.category_id IN (' . implode(', ', $marks) . ')';
         }
 
         if (!empty($filters['manufacturer'])) {
@@ -220,7 +222,7 @@ class Product
             $sql .= ' WHERE ' . implode(' AND ', $where);
         }
 
-        $sql .= ' ORDER BY p.created_at DESC, p.id DESC';
+        $sql .= ' ORDER BY ' . ($onlyActive ? 'p.stock <= 0, ' : '') . 'p.created_at DESC, p.id DESC';
 
         return self::addPricingToList(
             Database::all($sql, $params)
@@ -234,7 +236,7 @@ class Product
         $products = Database::all(
             self::SELECT . "
             WHERE p.is_active = 1
-            ORDER BY p.created_at DESC, p.id DESC
+            ORDER BY p.stock <= 0, p.created_at DESC, p.id DESC
             LIMIT $limit"
         );
 
@@ -249,7 +251,7 @@ class Product
             self::SELECT . "
             WHERE p.is_active = 1
             AND p.discount_percent > 0
-            ORDER BY p.discount_percent DESC, p.id DESC
+            ORDER BY p.stock <= 0, p.discount_percent DESC, p.id DESC
             LIMIT $limit"
         );
 
@@ -267,7 +269,7 @@ class Product
             self::SELECT . "
             WHERE p.is_active = 1
             AND c.slug = :slug
-            ORDER BY p.created_at DESC, p.id DESC
+            ORDER BY p.stock <= 0, p.created_at DESC, p.id DESC
             LIMIT $limit",
             ['slug' => $slug]
         );
@@ -275,25 +277,14 @@ class Product
         return self::addPricingToList($products);
     }
 
-        public static function addToGallery(int $id): void
-    {
-        Database::run(
-            'UPDATE products
-             SET is_in_gallery = 1
-             WHERE id = :id',
-            ['id' => $id]
-        );
-    }
-    
     public static function gallery(): array
     {
-        return self::addPricingToList(
-            Database::all(
-                self::SELECT . '
-                WHERE p.is_active = 1
-                AND p.is_in_gallery = 1
-                ORDER BY p.created_at DESC'
-            )
+        return Database::all(
+            "SELECT p.id, p.name, i.img_path
+             FROM products p
+             JOIN img_products i ON i.product_id = p.id AND i.is_main = 1
+             WHERE p.is_active = 1 AND p.is_in_gallery = 1 AND i.img_path NOT LIKE '%/'
+             ORDER BY p.created_at DESC, p.id DESC"
         );
     }
 }

@@ -6,7 +6,6 @@ $links = [
     '/catalog'    => 'Catalog',
     '/promotions' => 'Promotions',
     '/gallery'    => 'Gallery',
-    '/contact'    => 'Contact',
 ];
 ?>
 <header class="topbar">

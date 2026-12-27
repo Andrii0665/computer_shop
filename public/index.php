@@ -93,6 +93,9 @@ $router->get('/admin/orders',         [AdminOrderController::class, 'index']);
 $router->get('/admin/orders/view',    [AdminOrderController::class, 'show']);
 $router->post('/admin/orders/status', [AdminOrderController::class, 'changeStatus']);
 
+$router->get('/admin/messages',         [AdminMessageController::class, 'index']);
+$router->post('/admin/messages/delete', [AdminMessageController::class, 'delete']);
+
 $router->get('/cart',         [CartController::class, 'show']);
 $router->post('/cart/add',    [CartController::class, 'add']);
 $router->post('/cart/update', [CartController::class, 'update']);
@@ -105,8 +108,6 @@ $router->get('/order',     [OrderController::class, 'show']);
 
 $router->get('/product/fragment', [PageController::class, 'productFragment']);
 $router->get('/product/json',     [PageController::class, 'productJson']);
-
-$router->post('/product', [PageController::class, 'addToGallery']);
 
 $router->dispatch(
     $_SERVER['REQUEST_METHOD'],

@@ -487,7 +487,6 @@ class AdminProductController
         return null;
     }
 
-    // Сохраняет загруженный файл и возвращает путь для img_products
     private function saveImage(array $image): string
     {
         $path = self::IMAGE_DIR . bin2hex(random_bytes(16)) . '.'

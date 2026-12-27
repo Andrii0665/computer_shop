@@ -34,6 +34,16 @@ class Request
         return ($id !== false && $id > 0) ? $id : null;
     }
 
+    public static function getIds(string $key): array
+    {
+        $ids = filter_var((array) ($_GET[$key] ?? []), FILTER_VALIDATE_INT, [
+            'flags'   => FILTER_REQUIRE_ARRAY,
+            'options' => ['min_range' => 1],
+        ]);
+
+        return array_values(array_unique(array_filter($ids, 'is_int')));
+    }
+
     public static function getNumber(string $key): ?float
     {
         $value = self::get($key);

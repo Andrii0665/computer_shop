@@ -6,7 +6,6 @@
 
 <?php else: ?>
 
-    <?php // Отдельная форма для кнопок Remove: вложенные формы в HTML запрещены ?>
     <form id="cart-remove" method="post" action="<?= htmlspecialchars($base) ?>/cart/remove" hidden>
         <?= Csrf::field() ?>
     </form>
@@ -51,7 +50,7 @@
         </table>
 
         <div class="cart-actions">
-            <button type="submit">Update cart</button>
+            <button class="button-light" type="submit">Update cart</button>
             <button type="submit" name="next" value="checkout">Checkout</button>
         </div>
     </form>

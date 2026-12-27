@@ -18,6 +18,12 @@ button:hover,
     background: var(--c-accent-2);
 }
 
+button:disabled {
+    background: var(--c-line);
+    color: var(--c-muted);
+    cursor: not-allowed;
+}
+
 label {
     display: block;
     font-weight: 600;
@@ -135,6 +141,32 @@ input[type="radio"] {
 
 .product-card:hover {
     border-color: var(--c-accent);
+}
+
+.product-card--out {
+    background: var(--c-soft);
+}
+
+.product-card--out:hover {
+    border-color: var(--c-line);
+}
+
+.product-card--out .product-card__image {
+    background: transparent;
+}
+
+.product-card--out img {
+    filter: grayscale(1);
+    opacity: 0.45;
+}
+
+.product-card--out h3,
+.product-card--out .product-price {
+    color: var(--c-muted);
+}
+
+.product-card--out .product-price__sale {
+    color: inherit;
 }
 
 .product-card__image {
@@ -275,6 +307,29 @@ td {
 
 th {
     background: var(--c-soft);
+}
+
+td button,
+td .button,
+.button-light {
+    border: 1px solid var(--c-line);
+    background: var(--c-soft);
+    color: var(--c-text);
+}
+
+td .button:visited {
+    background: var(--c-soft);
+    color: var(--c-text);
+}
+
+td button:hover,
+td .button:hover,
+.button-light:hover {
+    background: var(--c-line);
+}
+
+.nowrap {
+    white-space: nowrap;
 }
 
 .admin-table-wrap {

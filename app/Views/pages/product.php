@@ -23,6 +23,7 @@ $imageUrl = (
             <img
                 src="<?= htmlspecialchars($imageUrl) ?>"
                 alt="<?= htmlspecialchars($product['name']) ?>"
+                decoding="sync"
             >
 
         <?php else: ?>
@@ -96,7 +97,10 @@ $imageUrl = (
                 <button type="submit">Add to cart</button>
             </form>
         <?php else: ?>
-            <p><strong>Out of stock</strong></p>
+            <p>
+                <button type="button" disabled>Add to cart</button>
+                <strong class="out-of-stock">Out of stock</strong>
+            </p>
         <?php endif; ?>
 
         <a class="text-link" href="<?= htmlspecialchars($base) ?>/catalog">
@@ -106,3 +110,19 @@ $imageUrl = (
     </div>
 
 </article>
+
+<?php if ((int) $product['stock'] <= 0): ?>
+    <?php
+    $user   = Auth::user();
+    $errors = [];
+    $old    = [
+        'name'    => $user['username'] ?? '',
+        'email'   => $user['email'] ?? '',
+        'message' => 'When will this product be back in stock?',
+    ];
+    ?>
+
+    <h2 class="order-heading">Ask about availability</h2>
+
+    <?php require __DIR__ . '/../partials/contact_form.php'; ?>
+<?php endif; ?>

@@ -10,12 +10,6 @@ class Order
         'cancelled'  => 'Cancelled',
     ];
 
-    /**
-     * Создаёт заказ и списывает товар со склада в одной транзакции.
-     * Цены и остатки берутся из базы, а не из формы.
-     *
-     * @return array [id заказа или null, текст ошибки или null]
-     */
     public static function place(int $userId, array $customer, array $quantities, string $expectedTotal): array
     {
         $pdo = Database::connection();
@@ -137,7 +131,6 @@ class Order
         return Database::all($sql . ' ORDER BY id DESC', $params);
     }
 
-    // Отмена возвращает товар на склад, поэтому отменённый заказ снова открыть нельзя
     public static function changeStatus(int $id, string $status): ?string
     {
         $pdo = Database::connection();

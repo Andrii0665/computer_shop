@@ -1,0 +1,341 @@
+Product photos (resized)
+
+dell-xps-13.jpg
+  "Dell XPS 13 9350" by Green-Curtain, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Dell_XPS_13_9350.jpg
+
+hp-spectre-x360.jpg
+  "HP Spectre x360 2016" by Amanz Network, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:HP_Spectre_x360_2016_(31538364704).jpg
+
+asus-rog-strix.jpg
+  "ASUS ROG Strix G15 (G513QY-HQ012T)" by D-Kuru, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/Category:ASUS_ROG_G513QY
+
+msi-optix-mag272cqr.jpg (similar model, cropped)
+  "MSI monitor 2025" by Rakoon, CC0
+  https://commons.wikimedia.org/wiki/File:MSI_monitor_2025.jpg
+
+gigabyte-rtx-3080.png (similar model)
+  "Gigabyte GeForce RTX 3090 Eagle OC 24G" by PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/w/index.php?curid=124148382
+
+corsair-vengeance-lpx.jpg
+  "Corsair Vengeance LPX" by shop8447, CC0
+  https://www.flickr.com/photos/185514373@N06/49061059482
+
+acer-aspire-5-a515.jpg
+  "Acer Aspire A515-51" by Woofstarcat, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Acer_Aspire_A515-51.jpg
+
+acer-aspire-3-a315.jpg
+  "Acer Aspire 3 Notebook" by Oleg Bor, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Acer_Aspire_3_Notebook.jpg
+
+acer-chromebook-11.jpg
+  "Acer Chromebook 11 (24451042976)" by Maurizio Pesce from Milan, Italia, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Acer_Chromebook_11_(24451042976).jpg
+
+acer-chromebook-15.jpg
+  "Acer Chromebook 15 (16240927984)" by Maurizio Pesce from Milan, Italia, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Acer_Chromebook_15_(16240927984).jpg
+
+apple-macbook-air-13-m1-256gb.jpg
+  "Macbook Air 1" by Jwale2, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Macbook_Air_1.jpg
+
+apple-macbook-air-13-m1-512gb.jpg
+  "MacBook Air Front PC" by Jwale2, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:MacBook_Air_Front_PC.jpg
+
+apple-macbook-air-13-m2.jpg (similar model for: Apple MacBook Air 13 M2)
+  "My MacBook I use for editing" by StarryNightSky11, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:My_MacBook_I_use_for_editing.jpg
+
+hp-elitebook-850-g5.jpg
+  "HP EliteBook 850 G5" by Infinatious, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:HP_EliteBook_850_G5.png
+
+hp-elitebook-x360-1020-g2.jpg
+  "HP EliteBook x360 1020 G2" by Infinatious, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:HP_EliteBook_x360_1020_G2.png
+
+hp-elitebook-820-g4.jpg
+  "HP Elitebook 820 G4" by Dienthoaiquangcao12, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:HP_Elitebook_820_G4.png
+
+hp-elitebook-850-g3.jpg
+  "EliteBook850G3-Open Touch" by Techmanprieto, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:EliteBook850G3-Open_Touch.jpg
+
+lenovo-thinkpad-x260.jpg
+  "Thinkpad X260 з операційною системою Linux MInt та оригінальним монітором ThinkVision" by Ярослав2017, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Thinkpad_X260_%D0%B7_%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D1%96%D0%B9%D0%BD%D0%BE%D1%8E_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BE%D1%8E_Linux_MInt_%D1%82%D0%B0_%D0%BE%D1%80%D0%B8%D0%B3%D1%96%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BC_%D0%BC%D0%BE%D0%BD%D1%96%D1%82%D0%BE%D1%80%D0%BE%D0%BC_ThinkVision.jpg
+
+lenovo-thinkpad-t480.jpg (similar model for: Lenovo ThinkPad T480)
+  "Lenovo Thinkpad" by Jualbelilaptop, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Lenovo_Thinkpad.jpg
+
+lenovo-thinkpad-x220.jpg (similar model for: Lenovo ThinkPad X220)
+  "IMG_5572" by Jemimus, CC BY 2.0
+  https://www.flickr.com/photos/12967790@N00/6461588275
+
+lg-ultrafine-5k.jpg
+  "LG UltraFine 5K Display" by LG Electronics, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:LG_UltraFine_5K_Display.jpg
+
+lg-ultrawide-34wk95u.jpg (similar model for: LG UltraWide 34WK95U)
+  "Monitor ultrawide 21 9" by Lipsbaterando, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Monitor_ultrawide_21_9.jpg
+
+dell-s3423dwc.jpg
+  "Dell S3423DWC unboxing, LG comparison front" by XALIRATE, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Dell_S3423DWC_unboxing,_LG_comparison_front.png
+
+dell-p2419h.jpg (similar model for: Dell P2419H)
+  "Average Computer Monitor" by IT Photography, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Average_Computer_Monitor.png
+
+samsung-c27f591.jpg
+  "Samsung LC27F591FDEXZW front 20191229" by Solomon203, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_LC27F591FDEXZW_front_20191229.jpg
+
+samsung-odyssey-g5-s32ag500.jpg
+  "LS32AG500PCXZW and CFI-1118A at Justdan booth stage 20240128" by Solomon203, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:LS32AG500PCXZW_and_CFI-1118A_at_Justdan_booth_stage_20240128.jpg
+
+samsung-chg90-49.jpg
+  "Samsung Monitor 1 2018-11-19" by FASTILY, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Monitor_1_2018-11-19.jpg
+
+samsung-s24f350.jpg (similar model for: Samsung S24F350)
+  "Computer monitor samsung" by G4ming4lif3, Public domain
+  https://commons.wikimedia.org/wiki/File:Computer_monitor_samsung.jpg
+
+asus-pb278q.jpg
+  "ASUS PB278Q (PXL 20250914 223256075)" by Hayden Schiff, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:ASUS_PB278Q_(PXL_20250914_223256075).jpg
+
+asus-rog-strix-xg32vqr.jpg
+  "ASUS ROG Strix XG32VQR monitor" by Evan0512, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:ASUS_ROG_Strix_XG32VQR_monitor.jpg
+
+asus-designo-mx34vq.jpg (similar model for: Asus Designo MX34VQ)
+  "ASUS curved monitor 20170603" by Devan Hsu, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:ASUS_curved_monitor_20170603.jpg
+
+benq-sw2700pt.jpg
+  "BenQ SW2700PT-42 (30482110015)" by TAKA@P.P.R.S, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:BenQ_SW2700PT-42_(30482110015).jpg
+
+benq-xl2420t.jpg
+  "BenQ monitors (XL2420T XL2410T)" by Laineema, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:BenQ_monitors_(XL2420T_XL2410T).jpg
+
+acer-s235hl.jpg
+  "Acer S235HL at Computex 20120606" by arbpc, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Acer_S235HL_at_Computex_20120606.jpg
+
+gigabyte-geforce-rtx-2060-oc-6g.jpg
+  "Gigabyte RTX 2060 OC 6G GV-N2060OC-6GD rev. 2.0 - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Gigabyte_RTX_2060_OC_6G_GV-N2060OC-6GD_rev._2.0_-_front_view.jpg
+
+inno3d-geforce-rtx-2060-twin-x2.jpg
+  "Inno3D GeForce RTX 2060 Twin X2 6GB GDDR6 - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Inno3D_GeForce_RTX_2060_Twin_X2_6GB_GDDR6_-_front_view.jpg
+
+msi-geforce-rtx-2080-ti-gaming-x-trio.jpg
+  "MSI GeForce RTX 2080 Ti Gaming X Trio 11GB - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_2080_Ti_Gaming_X_Trio_11GB_-_front_view.jpg
+
+asus-dual-geforce-gtx-1060-3gb.jpg
+  "ASUS Dual GeForce GTX 1060 3GB OC Edition - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:ASUS_Dual_GeForce_GTX_1060_3GB_OC_Edition_-_front_view.jpg
+
+asus-dual-geforce-gtx-1060-6gb.jpg (similar model for: Asus Dual GeForce GTX 1060 6GB)
+  "ASUS Dual GeForce GTX 1060 3GB OC Edition - three-quarter view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:ASUS_Dual_GeForce_GTX_1060_3GB_OC_Edition_-_three-quarter_view.jpg
+
+gigabyte-geforce-gtx-1070-mini-itx-oc.jpg
+  "Gigabyte GeForce GTX 1070 Mini ITX OC 8GB GV-N1070IXOC-8GD Rev. 1.0 - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Gigabyte_GeForce_GTX_1070_Mini_ITX_OC_8GB_GV-N1070IXOC-8GD_Rev._1.0_-_front_view.jpg
+
+gigabyte-geforce-gtx-1060-windforce-oc.jpg
+  "Gigabyte GTX 1060 Windforce OC 4GB GV-N106TWF2OC-4GD Rev 1.0 - side view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Gigabyte_GTX_1060_Windforce_OC_4GB_GV-N106TWF2OC-4GD_Rev_1.0_-_side_view.jpg
+
+msi-geforce-gtx-1050-ti-4gt-oc.jpg
+  "MSI GeForce GTX 1050 Ti 4GT OC - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:MSI_GeForce_GTX_1050_Ti_4GT_OC_-_front_view.jpg
+
+palit-geforce-gtx-1050-ti-stormx.jpg
+  "Palit GeForce GTX 1050 Ti StormX 4GB - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Palit_GeForce_GTX_1050_Ti_StormX_4GB_-_front_view.jpg
+
+gigabyte-geforce-rtx-3050-eagle-oc-6g.jpg
+  "Gigabyte GeForce RTX 3050 Eagle OC 6GB GV-N3050EAGLE OC-6GD Rev. 1.0 - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Gigabyte_GeForce_RTX_3050_Eagle_OC_6GB_GV-N3050EAGLE_OC-6GD_Rev._1.0_-_front_view.jpg
+
+msi-geforce-rtx-3050-ventus-2x-6g-oc.jpg
+  "MSI GeForce RTX 3050 Ventus 2X E 6G OC - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3050_Ventus_2X_E_6G_OC_-_front_view.jpg
+
+msi-geforce-rtx-3050-ventus-2x-xs-white.jpg
+  "MSI GeForce RTX 3050 Ventus 2X XS OC White Custom - front view with retail box" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3050_Ventus_2X_XS_OC_White_Custom_-_front_view_with_retail_box.jpg
+
+kingston-fury-impact-16gb-ddr5.jpg
+  "Kingston FURY Impact DDR5 SO-DIMM Laptop Memory 32GB Module - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg
+
+g-skill-ripjaws-x-8gb-ddr3.jpg
+  "G.Skill RipjawsX DDR3 memory modules" by Ilya Plekhanov, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:G.Skill_RipjawsX_DDR3_memory_modules.JPG
+
+g-skill-trident-z-16gb-ddr4.jpg
+  "Tridentz red RAM" by Geni, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Tridentz_red_RAM.JPG
+
+crucial-16gb-ddr5-so-dimm.jpg
+  "Crucial 32GB DDR5-4800 SODIMM CT32G48C40S5.M16A1 - front view" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Crucial_32GB_DDR5-4800_SODIMM_CT32G48C40S5.M16A1_-_front_view.jpg
+
+intel-core-i7-8700k.jpg (similar model for: Intel Core i7-8700, Intel Core i5-8600K, Intel Core i5-8400)
+  "Intel i7 8700K" by ElooKoN, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Intel_i7_8700K.jpg
+
+intel-core-i5-3570k.jpg (similar model for: Intel Core i7-3770K)
+  "I5 3570K (8354706910)" by larsjuh, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:I5_3570K_(8354706910).jpg
+
+amd-ryzen-5-1600.jpg (similar model for: AMD Ryzen 7 1700)
+  "AMD Ryzen 5 1600 processor with Wraith Spire cooler - overview" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_1600_processor_with_Wraith_Spire_cooler_-_overview.jpg
+
+amd-ryzen-3-2200g.jpg (similar model for: AMD Ryzen 5 2400G)
+  "AMD Ryzen 3 2200G" by Oligopolism, CC0
+  https://commons.wikimedia.org/wiki/File:AMD_Ryzen_3_2200G.jpg
+
+amd-ryzen-7-7700x.jpg (similar model for: AMD Ryzen 7 7700X)
+  "Ryzen update to gaming PC - 52625467376" by Blake Patterson, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Ryzen_update_to_gaming_PC_-_52625467376.jpg
+
+amd-ryzen-5-7600.jpg (similar model for: AMD Ryzen 5 7600)
+  "Выбираем лучший Ryzen Тест процессоров на AM4 и AM5-00.01.24.800 (Мой Компьютер)" by Мой Компьютер, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:%D0%92%D1%8B%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D0%BC_%D0%BB%D1%83%D1%87%D1%88%D0%B8%D0%B9_Ryzen_%D0%A2%D0%B5%D1%81%D1%82_%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D1%80%D0%BE%D0%B2_%D0%BD%D0%B0_AM4_%D0%B8_AM5-00.01.24.800_(%D0%9C%D0%BE%D0%B9_%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80).png
+
+samsung-970-evo-plus-500gb.jpg
+  "Samsung NVMe M.2 970 EVO Plus 18540" by Michael Wolf (Webseite), CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg
+
+samsung-960-evo-250gb.jpg
+  "SSD IMGP5281 smial wp" by smial, FAL
+  https://commons.wikimedia.org/wiki/File:SSD_IMGP5281_smial_wp.jpg
+
+wd-black-sn850x-1tb.jpg
+  "Western Digital SN850X NVME solid state drive 8TB front side" by 4300streetcar, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg
+
+wd-sn740-512gb.jpg
+  "SN740" by User5515, CC0
+  https://commons.wikimedia.org/wiki/File:SN740.jpg
+
+plextor-m8pe-256gb.jpg
+  "2017 Dysk SSD Plextor M8Pe(Y) 256GB" by Jacek Halicki, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2017_Dysk_SSD_Plextor_M8Pe(Y)_256GB.jpg
+
+intel-ssd-750-400gb.jpg
+  "Intel SSD 750 series, 400 GB add-in card model, top view" by Dsimic, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Intel_SSD_750_series,_400_GB_add-in_card_model,_top_view.jpg
+
+intel-optane-memory-32gb.jpg
+  "2018 Pamięć Intel Optane 32GB" by Jacek Halicki, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2018_Pami%C4%99%C4%87_Intel_Optane_32GB.jpg
+
+kioxia-bg6-512gb.jpg
+  "KIOXIA BG6 512GB NVME SSD" by User5515, CC0
+  https://commons.wikimedia.org/wiki/File:KIOXIA_BG6_512GB_NVME_SSD.jpg
+
+micron-2550-256gb.jpg
+  "MICRON 256GB 2230 (FRONT SIDE)" by User5515, CC0
+  https://commons.wikimedia.org/wiki/File:MICRON_256GB_2230_(FRONT_SIDE).jpg
+
+logitech-k810.jpg
+  "Logitech Bluetooth Illuminated Wireless Keyboard K810 (13490950765)" by Mack Male from Edmonton, AB, Canada, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Logitech_Bluetooth_Illuminated_Wireless_Keyboard_K810_(13490950765).jpg
+
+logitech-k780.jpg
+  "Logitech K780 CJK Keyboard" by Cangjie6, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Logitech_K780_CJK_Keyboard.jpg
+
+logitech-k835-tkl.jpg
+  "Logitech K835 TKL (Norwegian layout) (51253001971)" by Daniel Aleksandersen from Norway, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Logitech_K835_TKL_(Norwegian_layout)_(51253001971).png
+
+logitech-k845.jpg (similar model for: Logitech K845)
+  "Logitech Mechanical Keyboard (49279967096)" by Jonathan Cutrer from San Angelo, Texas, United States, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Logitech_Mechanical_Keyboard_(49279967096).jpg
+
+logitech-mk320.jpg
+  "Logitech MK320 Computer Keyboard" by TaurusEmerald, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Logitech_MK320_Computer_Keyboard.jpg
+
+logitech-mx-keys.jpg
+  "Logitech MX Keys YR0073 Wireless Keyboard" by TaurusEmerald, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Logitech_MX_Keys_YR0073_Wireless_Keyboard.jpg
+
+logitech-signature-k855.jpg
+  "Logitech SIGNATURE K855BG" by Kyu3a, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Logitech_SIGNATURE_K855BG.jpg
+
+logitech-g512-x-98.jpg
+  "G512 X 98" by Stan Lee, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:G512_X_98.jpg
+
+logitech-k360.jpg
+  "Logitech K360R & M280 in Taiwan 20150901" by Kenming Wang, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Logitech_K360R_%26_M280_in_Taiwan_20150901.jpg
+
+corsair-k65-rgb.jpg
+  "Corsair K65 1 2017-01-01" by FASTILY, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Corsair_K65_1_2017-01-01.jpg
+
+logitech-g903-lightspeed.jpg
+  "2023 Mysz komputerowa Logitech G903 Lightspeed" by Jacek Halicki, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2023_Mysz_komputerowa_Logitech_G903_Lightspeed.jpg
+
+logitech-g305-x-superlight.jpg
+  "2026 G305 X SUPERLIGHT" by Stan Lee, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2026_G305_X_SUPERLIGHT.jpg
+
+logitech-g403.jpg
+  "Logitech G403 1 2017-01-01" by FASTILY, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Logitech_G403_1_2017-01-01.jpg
+
+logitech-g900-chaos-spectrum.jpg
+  "Logitech G900 1 2017-01-01" by FASTILY, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Logitech_G900_1_2017-01-01.jpg
+
+logitech-g9x.jpg
+  "Logitech G9x (300 365) (5140988940)" by Kyle T. from Washington, DC, USA, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Logitech_G9x_(300_365)_(5140988940).jpg
+
+logitech-g-pro-x-superlight-2.jpg
+  "Logitech Pro X Superlight 2 sample 20231216" by Solomon203, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Logitech_Pro_X_Superlight_2_sample_20231216.jpg
+
+logitech-g703.jpg
+  "Logitech(G703) mouse" by Slackman12, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Logitech(G703)_mouse.jpg
+
+logitech-b100.jpg (similar model for: Logitech B100)
+  "Computer mice (2026)" by Gpkp, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Computer_mice_(2026).jpg
+
+acer-wireless-mouse.jpg
+  "Acer computer mouse on paper" by Bhullargraphic, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Acer_computer_mouse_on_paper.jpg
+
+hp-wireless-mouse-220.jpg (similar model for: HP Wireless Mouse 220)
+  "Computer Mouse (16161114498)" by Wellness GM, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Computer_Mouse_(16161114498).jpg
